@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #F4F2EC; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #DDE3FF; }
+    a { text-decoration: none; color: inherit; }
+    [data-guide-main] pre::-webkit-scrollbar { height: 8px; }
+    [data-guide-main] pre::-webkit-scrollbar-thumb { background: #3A3D52; border-radius: 8px; }
+    @media (max-width: 900px) {
+      [data-guide-grid] { grid-template-columns: 1fr !important; gap: 0 !important; }
+      [data-guide-aside] { display: none !important; }
+      [data-h1] { font-size: 30px !important; }
+      [data-guide-main] { padding-top: 12px !important; }
+      [data-osbar-inner] { flex-wrap: wrap !important; height: auto !important; padding: 10px 20px !important; gap: 10px !important; }
+    }
+  </style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="font-family: Pretendard, sans-serif; color: #17181C; min-height: 100vh; background: radial-gradient(900px 460px at 90% -10%, rgba(37,99,235,0.06), transparent 60%), #F4F2EC;">
+
+  <!-- TOP BAR -->
+  <header style="position: sticky; top: 0; z-index: 60; backdrop-filter: saturate(160%) blur(12px); background: rgba(244,242,236,0.85); border-bottom: 1px solid #E7E4DB;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="index.dc.html" style="display: flex; align-items: center; gap: 10px;">
+        <span style="width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, #2563EB, #7C3AED); display: inline-flex; align-items: center; justify-content: center;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.2" stroke="#fff" stroke-width="1.7"/><path d="M12 10.5V14M6.5 20l3-6h5l3 6M4.5 20h15" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #5A5C66;">ND1<span style="color: #C7C3B8;"> / </span><span style="color:#17181C;">M7 실습</span></span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; white-space: nowrap;">
+        <a href="index.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">개요</a>
+        <a href="M7.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">M7 환경설정</a>
+        <a href="M7_Labs.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #17181C; background: #EAF0FF;">M7 실습</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SUB-BAR -->
+  <div style="position: sticky; top: 60px; z-index: 55; background: rgba(244,242,236,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #E7E4DB;">
+    <div data-osbar-inner style="max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 48px; display: flex; align-items: center; gap: 12px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size: 12px; font-weight: 700; color: #2563EB;">6장 실습 (3DOF 로봇 팔 기구학)</span>
+      <span style="font-size: 12px; color: #ABA99E;">Lab 1 해석 IK · Lab 2 DLS PBL · Lab 3 특이점</span>
+      <span style="font-size: 12px; color: #ABA99E; margin-left: auto;">PBL 50점 · L=[0.3, 0.3, 0.2] m</span>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div data-guide-grid style="max-width: 1180px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 232px 1fr; gap: 52px;">
+
+    <!-- SIDEBAR -->
+    <aside data-guide-aside style="position: sticky; top: 120px; align-self: start; height: calc(100vh - 136px); overflow-y: auto; padding: 32px 0 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #ABA99E; margin: 0 0 14px 14px;">실습 목차</div>
+      <nav style="display: flex; flex-direction: column; gap: 1px;">
+        <a data-spy="intro" href="#intro" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">시작하기 전에</a>
+        <a data-spy="prep" href="#prep" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">사전 점검 & 야코비안</a>
+        <a data-spy="lab1" href="#lab1" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">실습 1 · 2DOF 해석 IK</a>
+        <a data-spy="lab2" href="#lab2" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">실습 2 · DLS 수치 IK ⭐</a>
+        <a data-spy="lab3" href="#lab3" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">실습 3 · 특이점 회피</a>
+        <a data-spy="lab4" href="#lab4" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">실습 4 · 칼만필터 (선택)</a>
+        <a data-spy="troubleshoot" href="#troubleshoot" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">트러블슈팅</a>
+        <a data-spy="checklist" href="#checklist" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">PBL 합격 체크리스트</a>
+      </nav>
+      <div style="margin: 20px 14px 0; padding: 14px; background: #FFFFFF; border: 1px solid #E7E4DB; border-radius: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 600; color: #5A5C66;">합격 진행도</span>
+          <span data-progress-pct style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #2563EB;">0%</span>
+        </div>
+        <div style="height: 6px; background: #ECEAE1; border-radius: 99px; overflow: hidden;">
+          <div data-progress-bar style="height: 100%; width: 0%; background: #2563EB; border-radius: 99px; transition: width 0.4s ease;"></div>
+        </div>
+        <div data-progress-count style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #ABA99E; margin-top: 7px;">0 / 9</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main data-guide-main style="padding: 40px 0 96px; min-width: 0;">
+
+      <!-- INTRO -->
+      <section data-section="intro" id="intro" style="scroll-margin-top: 124px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: #2563EB; margin-bottom: 14px;">MODULE M7 · 6장 실습 (8시간)</div>
+        <h1 data-h1 style="font-size: 42px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 18px;">3DOF 로봇 팔<br>FK / IK 계산기 구현</h1>
+        <p style="font-size: 17px; line-height: 1.65; color: #5A5C66; max-width: 660px; margin: 0 0 24px;">이론(2~5장)에서 익힌 좌표계·DH·FK·IK·야코비안을 <b style="color:#17181C; font-weight:600;">실제로 돌아가는 코드</b>로 구현합니다. 최종 결과물은 <b style="color:#17181C; font-weight:600;">4목표 도달 오차 1e-6 m 이하</b>의 DLS 수치 IK 계산기입니다.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 18px;">
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:15px 17px;"><div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#2563EB; font-weight:700; margin-bottom:5px;">실습 1 · ★★☆ · 2H</div><div style="font-size:14px; font-weight:600; margin-bottom:3px;">2DOF 해석적 IK</div><div style="font-size:12px; color:#8A8C96; line-height:1.5;">두 해(팔꿈치 위/아래) + 검증</div></div>
+          <div style="background:#EAF0FF; border:1px solid #BFD0FF; border-radius:12px; padding:15px 17px;"><div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#2563EB; font-weight:700; margin-bottom:5px;">실습 2 · ★★★ · 3H · PBL ⭐</div><div style="font-size:14px; font-weight:600; margin-bottom:3px;">3DOF DLS 수치 IK</div><div style="font-size:12px; color:#5A5C66; line-height:1.5;">4목표 1e-6 m + 수렴 곡선</div></div>
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:15px 17px;"><div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#2563EB; font-weight:700; margin-bottom:5px;">실습 3 · ★★★ · 2H</div><div style="font-size:14px; font-weight:600; margin-bottom:3px;">경로 + 특이점 회피</div><div style="font-size:12px; color:#8A8C96; line-height:1.5;">조작성 지형도 + GIF</div></div>
+        </div>
+
+        <div style="display: flex; gap: 12px; background: #FEF6E0; border: 1px solid #F5E2AE; border-left: 3px solid #D97706; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 3 2 20h20L12 3Z" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #92600B;"><b>실습 진행 패턴 — "읽고, 직접 타이핑하고, 검증하기"</b><br>복붙이 아니라 각 Step 코드를 직접 입력하며 손에 익히고, 매 Step 끝의 <b>기대 출력(expected output)</b>과 본인 출력을 비교하세요. 다르면 트러블슈팅 박스 참조 → 시각화 결과를 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">results/</code>에 저장. PBL 평가는 <b>PNG 산출물 파일명</b>까지 정확해야 합니다.</div>
+        </div>
+
+        <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 12px; padding: 16px 18px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M4 12h13M13 6l6 6-6 6" stroke="#4338CA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #3730A3;"><b>연계</b> — M1(명령 분류) → <b>M7(관절 계산)</b> → M8(ROS2 제어) → M13(물리 시뮬). 여기서 만든 IK 솔버는 M8 CP3 Nav2의 자세 계산, M13의 기구학 검증으로 이어집니다.</div>
+        </div>
+      </section>
+
+      <!-- PREP -->
+      <section data-section="prep" id="prep" style="scroll-margin-top: 124px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #2563EB; margin-bottom: 6px;">사전 점검</div>
+        <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">실습 진입 전 점검 & 야코비안</h2>
+        <p style="font-size: 15px; line-height: 1.7; color: #5A5C66; margin: 0 0 16px;">아래 6가지가 모두 준비됐는지 먼저 확인하세요. 하나라도 미충족이면 <a href="M7.dc.html" style="color:#2563EB; font-weight:600; border-bottom:1px solid #BFD0FF;">M7 환경설정</a>으로 돌아가 정비합니다. (디버깅 시간을 90% 줄여줍니다.)</p>
+
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 4px; margin: 0 0 22px;">
+          <div style="display:flex; padding:10px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 24px; color:#15803D;">☑</span><span style="font-size:13.5px; color:#17181C;">Python 3.10+ 가상환경 활성화 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">conda activate nd1_m7</code></span></div>
+          <div style="display:flex; padding:10px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 24px; color:#15803D;">☑</span><span style="font-size:13.5px; color:#17181C;">NumPy / SciPy / Matplotlib 임포트 OK</span></div>
+          <div style="display:flex; padding:10px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 24px; color:#15803D;">☑</span><span style="font-size:13.5px; color:#17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">src/robot_helpers.py</code> — Rz, Ry, Rx, make_T, dh_matrix</span></div>
+          <div style="display:flex; padding:10px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 24px; color:#15803D;">☑</span><span style="font-size:13.5px; color:#17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">src/robot_arm.py</code> — RobotArm3DOF (fk + visualize)</span></div>
+          <div style="display:flex; padding:10px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 24px; color:#15803D;">☑</span><span style="font-size:13.5px; color:#17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">tests/test_dh.py</code> — 단위 테스트 5종 통과</span></div>
+          <div style="display:flex; padding:10px 14px;"><span style="flex:0 0 24px; color:#15803D;">☑</span><span style="font-size:13.5px; color:#17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">results/</code> 디렉터리 존재</span></div>
+        </div>
+
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 0 0 8px;">야코비안 — 해석적 + 수치 (Lab 2·3의 토대)</h4>
+        <p style="font-size: 14px; line-height: 1.65; color: #5A5C66; margin: 0 0 8px;">야코비안 J는 관절 속도 → 말단 속도(<code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ṗ = J·θ̇</code>)를 잇는 2×3 행렬입니다. 두 방식으로 구현해 서로 검증합니다.</p>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">src/jacobian.py</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">import numpy as np
+
+def jacobian_analytical(thetas, links=(0.3, 0.3, 0.2)):
+    """3DOF 평면 위치 야코비안 (2×3)"""
+    t1, t2, t3 = thetas
+    L1, L2, L3 = links
+    phi1, phi2, phi3 = t1, t1+t2, t1+t2+t3       # 누적 각도
+    return np.array([
+        [-(L1*np.sin(phi1) + L2*np.sin(phi2) + L3*np.sin(phi3)),
+         -(L2*np.sin(phi2) + L3*np.sin(phi3)),
+         -L3*np.sin(phi3)],
+        [ (L1*np.cos(phi1) + L2*np.cos(phi2) + L3*np.cos(phi3)),
+         (L2*np.cos(phi2) + L3*np.cos(phi3)),
+          L3*np.cos(phi3)],
+    ])
+
+def jacobian_numerical(robot, thetas, eps=1e-7):
+    """중앙차분으로 야코비안 수치 계산 — 오차 O(eps²)"""
+    n = len(thetas)
+    J = np.zeros((2, n))
+    for i in range(n):
+        tp = np.array(thetas, dtype=float); tp[i] += eps
+        tm = np.array(thetas, dtype=float); tm[i] -= eps
+        _, Tp = robot.fk(tp); _, Tm = robot.fk(tm)
+        pp = np.array([Tp[0,3], Tp[1,3]])
+        pm = np.array([Tm[0,3], Tm[1,3]])
+        J[:, i] = (pp - pm) / (2 * eps)
+    return J
+
+def manipulability(J):
+    """요시카와 조작성 지수 w = sqrt(det(J·Jᵀ))"""
+    return float(np.sqrt(max(np.linalg.det(J @ J.T), 0.0)))
+
+# 검증: 해석 vs 수치 (최대 차이 ≈ 1e-10)
+# thetas=[pi/4, pi/3, pi/6] → np.abs(J_a - J_n).max() < 1e-8</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 10px; padding: 13px 15px; margin: 8px 0 0;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 13.5px; line-height: 1.55; color: #3730A3;"><b>왜 두 가지인가</b> — 해석적은 빠르고 정확하지만 유도가 까다롭고, 수치(중앙차분)는 느리지만 어떤 로봇에도 적용 가능. <b>"해석적 유도 + 수치 검증"</b>이 실무 표준입니다. 두 결과의 최대 차이가 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">&lt; 1e-8</code>이면 야코비안이 정확한 것.</div>
+        </div>
+      </section>
+
+      <!-- ============ LAB 1 ============ -->
+      <section data-section="lab1" id="lab1" style="scroll-margin-top: 124px; padding-top: 56px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom: 10px;">
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#2563EB; background:#EAF0FF; border:1px solid #D6E3FF; padding:5px 11px; border-radius:8px;">실습 1</span>
+          <span style="font-size:12px; font-weight:600; color:#8A8C96; font-family:'JetBrains Mono',monospace;">★★☆ · 2H · 2DOF 해석적 IK</span>
+        </div>
+        <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">2DOF 해석적 역기구학 + 시각화</h2>
+        <p style="font-size: 15px; line-height: 1.7; color: #5A5C66; margin: 0 0 16px;">2DOF 평면 로봇(<code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">L1=L2=0.3 m</code>)의 IK를 코사인 법칙으로 직접 풀고, 같은 목표에 대한 <b>두 해(팔꿈치 위/아래)</b>를 시각화합니다. <b>비유</b>: 손바닥을 한 점에 고정하고 팔꿈치만 위·아래로 — 손은 같은 위치, 자세는 두 가지.</p>
+
+        <div style="display: flex; gap: 12px; background: #E8F7EE; border: 1px solid #C5EBD2; border-left: 3px solid #15803D; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M20 6 9 17l-5-5" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #15803D;"><b>필수 산출물</b> — <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">results/M7_lab1_two_solutions.png</code> (두 해 비교) + <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">results/M7_lab1_validation.png</code> (16격자 도달성).</div>
+        </div>
+
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 0 0 8px;">Step 1·2 — 해석적 IK 함수 (코사인 법칙)</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">src/ik_analytical.py</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">import numpy as np
+
+def ik_2dof(x, y, L1=0.3, L2=0.3):
+    """2DOF 평면 로봇 해석적 IK → [팔꿈치 아래, 위] 두 해 / 도달 불가 None"""
+    D_sq = x**2 + y**2
+    cos_t2 = (D_sq - L1**2 - L2**2) / (2 * L1 * L2)
+    if abs(cos_t2) > 1.0 + 1e-9:       # 작업공간 밖
+        return None
+    cos_t2 = np.clip(cos_t2, -1.0, 1.0)     # ★ 부동소수점 안정화 (1.0000001 방지)
+    solutions = []
+    for sign in [+1, -1]:              # +1=팔꿈치 아래, -1=팔꿈치 위
+        t2 = sign * np.arccos(cos_t2)
+        beta  = np.arctan2(y, x)
+        gamma = np.arctan2(L2*np.sin(t2), L1 + L2*np.cos(t2))   # ★ (y, x) 순서
+        t1 = beta - gamma
+        solutions.append((t1, t2))
+    return solutions
+
+# === 검증 — IK 결과를 FK에 다시 넣어 목표와 일치 확인 ===
+sols = ik_2dof(x=0.4, y=0.2)
+for i, (t1, t2) in enumerate(sols):
+    label = '팔꿈치 아래' if i == 0 else '팔꿈치 위'
+    x_fk = 0.3*np.cos(t1) + 0.3*np.cos(t1 + t2)
+    y_fk = 0.3*np.sin(t1) + 0.3*np.sin(t1 + t2)
+    print(f'{label}: θ=({np.degrees(t1):+6.2f}°, {np.degrees(t2):+6.2f}°)'
+          f'  FK 검증: ({x_fk:.4f}, {y_fk:.4f})')</pre>
+        </div>
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 22px 0 8px;">기대 출력 ✅ — 두 해 모두 (0.4, 0.2)와 4자리 일치</h4>
+        <div data-codeblock style="background: #11150F; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #243018;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #0D1009; border-bottom: 1px solid #243018;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6B8559;">output</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6B8559; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #BFE3A8;">팔꿈치 아래: θ=(-30.96°, +85.93°)  FK 검증: (0.4000, 0.2000)
+팔꿈치 위:   θ=(+54.97°, -85.93°)  FK 검증: (0.4000, 0.2000)</pre>
+        </div>
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 22px 0 8px;">Step 3·4 — 시각화 + 16격자 도달성</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">scripts/lab1_validation.py (요약)</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">import os, numpy as np, matplotlib.pyplot as plt
+from src.ik_analytical import ik_2dof
+os.makedirs('results', exist_ok=True)
+
+# 4×4 격자에서 IK 호출 → 도달(녹색 o) / 불가(빨강 x)
+xs = np.linspace(-0.5, 0.5, 4); ys = np.linspace(-0.5, 0.5, 4)
+fig, ax = plt.subplots(figsize=(8, 8)); reachable = 0
+for x in xs:
+    for y in ys:
+        sols = ik_2dof(x, y)
+        if sols is None:
+            ax.plot(x, y, 'x', color='red', ms=12, mew=3)
+        else:
+            ax.plot(x, y, 'o', color='green', ms=10); reachable += 1
+th = np.linspace(0, 2*np.pi, 100)
+ax.plot(0.6*np.cos(th), 0.6*np.sin(th), '--', color='purple')  # 외경 r=L1+L2=0.6
+ax.set_aspect('equal'); ax.grid(True, alpha=0.3)          # ★ aspect=equal 필수
+ax.set_title(f'Reachability — {reachable}/16 reachable')
+plt.savefig('results/M7_lab1_validation.png', dpi=120)
+print(f'도달 가능: {reachable}/16 — 작업공간(반경 0.6m) 밖은 빨간 X')</pre>
+        </div>
+        <p style="font-size: 13px; color: #8A8C96; margin: 8px 0 0;">2링크 작업공간은 외경 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">L1+L2=0.6 m</code>, 내경 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">|L1−L2|=0</code>인 원판. 모서리 격자점(거리&gt;0.6)은 도달 불가로 빨간 X.</p>
+      </section>
+
+      <!-- ============ LAB 2 ============ -->
+      <section data-section="lab2" id="lab2" style="scroll-margin-top: 124px; padding-top: 56px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom: 10px;">
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#fff; background:#2563EB; padding:5px 11px; border-radius:8px;">실습 2 ⭐ PBL</span>
+          <span style="font-size:12px; font-weight:600; color:#8A8C96; font-family:'JetBrains Mono',monospace;">★★★ · 3H · 50점 평가</span>
+        </div>
+        <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">3DOF DLS 수치 IK + 수렴 곡선</h2>
+        <p style="font-size: 15px; line-height: 1.7; color: #5A5C66; margin: 0 0 16px;">감쇠 최소자승법(DLS)으로 3DOF 로봇의 수치 IK를 구현합니다. <b>비유</b> — 목표로 걸어가되 보폭(<code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">λ</code>)을 조절: 너무 크면 지나쳐 발산, 너무 작으면 영원히 못 감. λ가 "브레이크"입니다.</p>
+
+        <div style="display: flex; gap: 12px; background: #EAF0FF; border: 1px solid #BFD0FF; border-left: 3px solid #2563EB; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M3 17l5-5 4 4 8-8M21 8V3h-5" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #1E40AF;"><b>PBL 평가 기준 (50점)</b> — ① 코드 작동 15점 (ik_dls 에러 없이 실행) · ② 정확도 15점 (4목표 모두 오차 &lt; 1e-6 m, 반복 &lt; 200) · ③ 시각화 10점 (수렴 곡선 + 자세 4컷 + 야코비안 검증 PNG) · ④ 문서화 10점 (README + λ 변화 실험).</div>
+        </div>
+
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 0 0 8px;">Step 2 — DLS 함수 구현 (핵심)</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">src/ik_numerical.py</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">import numpy as np
+from src.jacobian import jacobian_numerical
+
+def ik_dls(robot, target, theta_init=None, tol=1e-6, max_iter=1000, lam=1e-4):
+    """감쇠 최소자승법(DLS) 수치 역기구학
+    Returns: (theta 수렴 관절각, history 반복별 오차 리스트)"""
+    theta = (np.zeros(3) if theta_init is None
+             else np.array(theta_init, dtype=float))
+    target_xy = np.array(target[:2])
+    history = []
+    for it in range(max_iter):
+        _, T = robot.fk(theta)
+        p_cur = np.array([T[0, 3], T[1, 3]])
+        e = target_xy - p_cur
+        err = np.linalg.norm(e)
+        history.append(err)
+        if err < tol:
+            return theta, history                # 수렴 성공
+        J = jacobian_numerical(robot, theta)
+        # DLS 의사역행렬 — 특이점에서도 안정 (λ²·I = 브레이크)
+        try:
+            J_dls = J.T @ np.linalg.inv(J @ J.T + lam**2 * np.eye(2))
+        except np.linalg.LinAlgError:
+            print(f'[Warning] Singular matrix at iter {it}')
+            return theta, history
+        theta = theta + J_dls @ e
+    return theta, history                          # 최대 반복 도달</pre>
+        </div>
+
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 22px 0 8px;">Step 3 — 4목표 도달 + 수렴 곡선 (PBL 핵심)</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">scripts/lab2_pbl_main.py</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">import os, numpy as np, matplotlib.pyplot as plt, csv
+from src.robot_arm import RobotArm3DOF
+from src.ik_numerical import ik_dls
+os.makedirs('results', exist_ok=True)
+robot = RobotArm3DOF()
+
+targets = [
+    {'name': 'Right', 'pos': [0.6, 0.2, 0], 'color': 'steelblue'},
+    {'name': 'Upper', 'pos': [0.4, 0.4, 0], 'color': 'tomato'},
+    {'name': 'High',  'pos': [0.0, 0.7, 0], 'color': 'forestgreen'},
+    {'name': 'Low',   'pos': [-0.3, 0.5, 0], 'color': 'darkorange'},
+]
+fig, ax = plt.subplots(figsize=(10, 6))
+for t in targets:
+    theta, hist = ik_dls(robot, t['pos'])
+    ok = '✓ PASS' if hist[-1] < 1e-6 else '✗ FAIL'
+    print(f'{t["name"]:8s} iters={len(hist):4d} err={hist[-1]:.2e} {ok}')
+    ax.plot(hist, color=t['color'], lw=2, label=f'{t["name"]} {t["pos"][:2]}')
+ax.axhline(y=1e-6, color='red', ls='--', alpha=0.7, label='PBL 합격선 1e-6 m')
+ax.set_yscale('log'); ax.set_xlabel('Iteration')
+ax.set_ylabel('Position Error (m, log scale)')
+ax.set_title('IK Convergence — DLS, λ=1e-4'); ax.legend(); ax.grid(True, alpha=0.3)
+plt.tight_layout(); plt.savefig('results/M7_lab2_convergence.png', dpi=120)</pre>
+        </div>
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 22px 0 8px;">기대 출력 ✅ — 4목표 모두 PASS, 반복 &lt; 200</h4>
+        <div data-codeblock style="background: #11150F; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #243018;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #0D1009; border-bottom: 1px solid #243018;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6B8559;">output</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6B8559; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #BFE3A8;">Right    iters=  47 err=8.32e-07 ✓ PASS
+Upper    iters=  62 err=9.14e-07 ✓ PASS
+High     iters=  89 err=7.65e-07 ✓ PASS
+Low      iters=  74 err=8.90e-07 ✓ PASS
+# 반복 횟수는 환경에 따라 ±10 차이 가능 (수치 야코비안 미세 차)
+# 4개 모두 PASS + 반복 < 200 이면 PBL 정확도 항목 통과</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #F5F0FF; border: 1px solid #E3D2FC; border-left: 3px solid #7C3AED; border-radius: 10px; padding: 13px 15px; margin: 8px 0 0;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z" stroke="#6D28D9" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div style="font-size: 13.5px; line-height: 1.6; color: #5B21B6;"><b>λ 튜닝 팁 (PBL 합격 핵심)</b> — λ=1e-4부터 시작 → 발산하면 1e-3, 1e-2로 키우기. 너무 크면 수렴은 안전하나 반복↑(트레이드오프). 초기값 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#EBE0FF; padding:1px 5px; border-radius:4px;">[0,0,0]</code>은 특이점이라 수렴이 더딜 수 있어 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#EBE0FF; padding:1px 5px; border-radius:4px;">[π/4, π/4, π/4]</code> 시도. README에 λ=1e-2/1e-4/1e-6 비교 실험을 넣으면 가산점.</div>
+        </div>
+      </section>
+
+      <!-- ============ LAB 3 ============ -->
+      <section data-section="lab3" id="lab3" style="scroll-margin-top: 124px; padding-top: 56px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom: 10px;">
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#2563EB; background:#EAF0FF; border:1px solid #D6E3FF; padding:5px 11px; border-radius:8px;">실습 3</span>
+          <span style="font-size:12px; font-weight:600; color:#8A8C96; font-family:'JetBrains Mono',monospace;">★★★ · 2H · 경로 + 특이점</span>
+        </div>
+        <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">경로 계획 + 특이점 회피</h2>
+        <p style="font-size: 15px; line-height: 1.7; color: #5A5C66; margin: 0 0 16px;">여러 waypoint를 연속 IK로 풀고, <b>조작성 지형도</b>로 특이점 영역을 시각화한 뒤, 특이점을 통과하는 직진 경로와 우회 경로를 비교합니다.</p>
+
+        <div style="display: flex; gap: 12px; background: #E8F7EE; border: 1px solid #C5EBD2; border-left: 3px solid #15803D; border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M20 6 9 17l-5-5" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #15803D;"><b>필수 산출물</b> — <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">M7_lab3_manipulability.png</code> (조작성 지형도) · <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">M7_lab3_singularity_compare.png</code> (직진 vs 우회) · <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">M7_lab3_animation.gif</code> (선택).</div>
+        </div>
+
+        <h4 style="font-size: 15.5px; font-weight: 700; margin: 0 0 8px;">Step 2 — 조작성 지형도 (60×60 격자)</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">scripts/lab3_manipulability.py (요약)</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">import numpy as np, matplotlib.pyplot as plt
+from src.jacobian import jacobian_analytical, manipulability
+
+N = 60
+t1g = np.linspace(-np.pi, np.pi, N); t2g = np.linspace(-np.pi, np.pi, N)
+W = np.zeros((N, N))
+for i, t1 in enumerate(t1g):
+    for j, t2 in enumerate(t2g):
+        W[j, i] = manipulability(jacobian_analytical([t1, t2, 0]))
+
+fig, ax = plt.subplots(figsize=(9, 8))
+im = ax.imshow(W, extent=[-180,180,-180,180], origin='lower',
+               cmap='viridis', aspect='equal')
+plt.colorbar(im, ax=ax, label='Manipulability w = √det(JJᵀ)')
+# 특이점 등고선 (어두운 영역 = w→0)
+ax.contour(np.degrees(t1g), np.degrees(t2g), W,
+           levels=[0.005, 0.05, 0.15], colors=['red','orange','yellow'])
+ax.set_xlabel('θ₁ (deg)'); ax.set_ylabel('θ₂ (deg)')
+ax.set_title('Manipulability Map (Red = singularity zone)')
+plt.savefig('results/M7_lab3_manipulability.png', dpi=120)
+print(f'최대 조작성 {W.max():.4f} (좋은 자세) / 최소 {W.min():.4f} (특이점)')</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 10px; padding: 13px 15px; margin: 8px 0 0;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 13.5px; line-height: 1.55; color: #3730A3;"><b>특이점 = 조작성 0</b> — 팔이 완전히 펴지거나(θ2≈0) 접히면(θ2≈±180°) <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">det(JJᵀ)→0</code>, 특정 방향으로 움직일 수 없게 됩니다. Step 3에서 직진 경로(특이점 통과)는 관절이 크게 튀고, 우회 경로(<code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">(0.6, 0.2)</code>로 살짝 위로)는 매끄럽게 진행됩니다. <b>매 waypoint에서 직전 해를 초기값(theta_prev)으로</b> 써야 자세 점프가 없습니다.</div>
+        </div>
+      </section>
+
+      <!-- ============ LAB 4 (optional) ============ -->
+      <section data-section="lab4" id="lab4" style="scroll-margin-top: 124px; padding-top: 56px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom: 10px;">
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#92600B; background:#FEF6E0; border:1px solid #F5E2AE; padding:5px 11px; border-radius:8px;">실습 4 · 선택</span>
+          <span style="font-size:12px; font-weight:600; color:#8A8C96; font-family:'JetBrains Mono',monospace;">★★☆ · 3H · 센서 + 칼만필터</span>
+        </div>
+        <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">센서 노이즈 + 칼만 필터</h2>
+        <p style="font-size: 15px; line-height: 1.7; color: #5A5C66; margin: 0 0 16px;">관절 엔코더/IMU 노이즈가 섞인 측정값에서 칼만 필터로 참값을 추정합니다. 산출물은 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">추정 곡선 PNG</code> + 노이즈 분석. 자세한 코드·수식은 교재 6.4 / 5.6절을 참고하세요. (M13 실험3 IMU 노이즈와 직접 연결됩니다.)</p>
+        <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 10px; padding: 13px 15px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 13.5px; line-height: 1.55; color: #3730A3;">핵심 흐름: 측정 모델 + 프로세스 모델 정의 → 예측(predict) → 보정(update) 반복 → 추정값이 노이즈보다 매끄럽게 참값을 추종. PBL 평가에는 포함되지 않는 가산점 과제입니다.</div>
+        </div>
+      </section>
+
+      <!-- ============ TROUBLESHOOT ============ -->
+      <section data-section="troubleshoot" id="troubleshoot" style="scroll-margin-top: 124px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #2563EB; margin-bottom: 6px;">트러블슈팅</div>
+        <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px;">자주 발생하는 오류</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 18px;">실습 1~3에서 자주 나는 오류와 해결법. 증상·키워드로 검색하세요.</p>
+
+        <div style="position: relative; margin-bottom: 18px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="7" stroke="#ABA99E" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="#ABA99E" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input data-ts-input type="text" placeholder="오류 메시지나 키워드 검색 (예: NaN, 발산, clip, 특이점, 점프)" style="width: 100%; box-sizing: border-box; padding: 13px 16px 13px 42px; border: 1px solid #E7E4DB; border-radius: 12px; font-family: Pretendard, sans-serif; font-size: 14.5px; background: #fff; color: #17181C; outline: none;" style-focus="border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,0.12);">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">ik_2dof 결과가 NaN (실습 1)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> np.arccos에 1.0000001 같은 수치적 1초과 값. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">cos_t2 = np.clip(cos_t2, -1.0, 1.0)</code> 추가</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">두 해가 FK 검증 시 다른 위치 (실습 1)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> gamma의 arctan2 인자 순서 오류. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">np.arctan2(L2*sin(t2), L1+L2*cos(t2))</code> — 1번 인자가 y</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">Matplotlib 그래프가 비뚤어짐</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 종횡비 미설정. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">ax.set_aspect('equal')</code> — 정사각형 비율 보장</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">FileNotFoundError: results/...</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> results/ 디렉터리 미생성. <b style="color:#15803D;">해결</b> 스크립트 시작에 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">import os; os.makedirs('results', exist_ok=True)</code></div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">DLS 수렴 안 함 / 발산 (실습 2)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> ① λ가 너무 작음 ② 초기값이 특이점([0,0,0]) ③ 목표가 작업공간 밖. <b style="color:#15803D;">해결</b> λ를 1e-3/1e-2로 ↑, 초기값 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">[π/4,π/4,π/4]</code>, <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">norm(target) ≤ 0.8</code> 확인</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">수렴은 했는데 자세가 이상함 (실습 2)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 지역 최솟값 — 다중해 중 나쁜 해로 수렴. <b style="color:#15803D;">해결</b> 다중 초기값(ik_dls_multi 패턴)으로 여러 자세 시도 후 최선 선택</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">수렴 곡선이 톱니 모양 (실습 2)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> λ가 너무 크거나 tol이 너무 빡빡. <b style="color:#15803D;">해결</b> λ를 1e-5로 ↓, <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">tol=1e-7</code> 권장 (1e-9는 부동소수점 한계)</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">야코비안 검증 차이가 큼 (1e-5 등)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 해석적 야코비안 수식 오류 / sin·cos 부호 실수. <b style="color:#15803D;">해결</b> 교재 3.11.1 수식과 1:1 비교, 누적각 phi 확인. 정상은 max diff &lt; 1e-8</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">연속 IK 자세 점프 (실습 3)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 다중해 중 다른 해로 점프. <b style="color:#15803D;">해결</b> 항상 직전 해 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">theta_prev</code>를 초기값으로 사용 (매끄러운 연결)</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">한글 제목 깨짐 (□□□)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 한글 폰트 미지정. <b style="color:#15803D;">해결</b> Windows <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">font.family="Malgun Gothic"</code> 또는 영문 라벨 사용. (M7 환경설정 3.3 참고)</div>
+          </div>
+          <div data-ts-empty style="display: none; text-align: center; padding: 30px; color: #ABA99E; font-size: 14px;">검색 결과가 없습니다. 다른 키워드로 시도하세요.</div>
+        </div>
+      </section>
+
+      <!-- ============ CHECKLIST ============ -->
+      <section data-section="checklist" id="checklist" style="scroll-margin-top: 124px; padding-top: 56px;">
+        <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px;">PBL 합격 체크리스트</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 20px;">항목을 누르면 체크되고 진행도가 이 브라우저에 저장됩니다. <b>실습 2(PBL)가 50점 평가 핵심</b>입니다.</p>
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #2563EB; margin: 0 0 8px;">실습 1 — 2DOF 해석 IK</div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px;">
+          <div data-check="m7l-c1" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ik_2dof</code> 두 해 + FK 검증 4자리 일치 (-30.96°/+85.93°)</span></div>
+          <div data-check="m7l-c2" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">M7_lab1_two_solutions.png</code> + <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">M7_lab1_validation.png</code></span></div>
+        </div>
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #2563EB; margin: 0 0 8px;">실습 2 — DLS 수치 IK ⭐ PBL 50점</div>
+        <div style="background: #fff; border: 1px solid #BFD0FF; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px;">
+          <div data-check="m7l-c3" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><b>코드 15점</b> — <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ik_dls</code> 에러 없이 실행 (docstring 포함)</span></div>
+          <div data-check="m7l-c4" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><b>정확도 15점</b> — 4목표 모두 오차 &lt; 1e-6 m, 반복 &lt; 200</span></div>
+          <div data-check="m7l-c5" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><b>정확도</b> — 야코비안 검증 max diff &lt; 1e-8 (해석 vs 수치 12 config)</span></div>
+          <div data-check="m7l-c6" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><b>시각화 10점</b> — convergence.png + 4poses.png + jacobian_check.png</span></div>
+          <div data-check="m7l-c7" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><b>문서화 10점</b> — summary.csv + README (λ 변화 실험 포함)</span></div>
+        </div>
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #2563EB; margin: 0 0 8px;">실습 3 — 특이점 회피</div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+          <div data-check="m7l-c8" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">조작성 지형도 + 특이점 등고선 (<code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">manipulability.png</code>)</span></div>
+          <div data-check="m7l-c9" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">직진 vs 우회 경로 비교 (<code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">singularity_compare.png</code>)</span></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+          <a href="M8.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #17181C; color: #fff; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">다음: M8 ROS2 환경설정 <span>→</span></a>
+          <a href="M7.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E7E4DB; color: #17181C; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">← M7 환경설정</a>
+          <a href="index.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E7E4DB; color: #17181C; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">개요</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+
+  async componentDidMount() {
+    try {
+      const g = await import("./guide.js");
+      g.wireGuidePage(this.rootRef.current, "m7labs", "#2563EB");
+    } catch (e) {
+      console.error("guide wiring failed", e);
+    }
+  }
+
+  renderVals() {
+    return { rootRef: this.rootRef };
+  }
+}
+</script>
+</body>
+</html>

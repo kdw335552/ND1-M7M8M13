@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #F4F2EC; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #C9EFE7; }
+    a { text-decoration: none; color: inherit; }
+    [data-guide-main] pre::-webkit-scrollbar { height: 8px; }
+    [data-guide-main] pre::-webkit-scrollbar-thumb { background: #3A3D52; border-radius: 8px; }
+    @media (max-width: 900px) {
+      [data-guide-grid] { grid-template-columns: 1fr !important; gap: 0 !important; }
+      [data-guide-aside] { display: none !important; }
+      [data-h1] { font-size: 32px !important; }
+      [data-guide-main] { padding-top: 12px !important; }
+      [data-osbar-inner] { flex-wrap: wrap !important; height: auto !important; padding: 10px 20px !important; gap: 10px !important; }
+    }
+  </style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="font-family: Pretendard, sans-serif; color: #17181C; min-height: 100vh; background: radial-gradient(900px 460px at 90% -10%, rgba(14,148,132,0.07), transparent 60%), #F4F2EC;">
+
+  <!-- TOP BAR -->
+  <header style="position: sticky; top: 0; z-index: 60; backdrop-filter: saturate(160%) blur(12px); background: rgba(244,242,236,0.85); border-bottom: 1px solid #E7E4DB;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="index.dc.html" style="display: flex; align-items: center; gap: 10px;">
+        <span style="width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, #0E9488, #2563EB); display: inline-flex; align-items: center; justify-content: center;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.2" stroke="#fff" stroke-width="1.7"/><path d="M12 10.5V14M6.5 20l3-6h5l3 6M4.5 20h15" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #5A5C66;">ND1<span style="color: #C7C3B8;"> / </span><span style="color:#17181C;">M8</span></span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; white-space: nowrap;">
+        <a href="index.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">개요</a>
+        <a href="M7.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">M7</a>
+        <a href="M8.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #17181C; background: #E2F6F2;">M8</a>
+        <a href="M8_Labs.dc.html" style="padding: 7px 11px; border-radius: 8px; color: #0E9488;">실습</a>
+        <a href="M13.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">M13</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ENV SELECT SUB-BAR -->
+  <div style="position: sticky; top: 60px; z-index: 55; background: rgba(244,242,236,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #E7E4DB;">
+    <div data-osbar-inner style="max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 52px; display: flex; align-items: center; gap: 14px;">
+      <span style="font-size: 12.5px; font-weight: 600; color: #8A8C96;">실행 환경</span>
+      <div style="display: inline-flex; background: #ECEAE1; border-radius: 9px; padding: 3px; gap: 2px;">
+        <button data-toggle="env" data-value="wsl" style="border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 7px; background: transparent; color: #5A5C66;">Windows · WSL2</button>
+        <button data-toggle="env" data-value="ubuntu" style="border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 7px; background: transparent; color: #5A5C66;">Ubuntu 네이티브</button>
+        <button data-toggle="env" data-value="docker" style="border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 7px; background: transparent; color: #5A5C66;">macOS · Docker</button>
+      </div>
+      <span style="font-size: 12px; color: #ABA99E; margin-left: auto;">3장 환경 준비 단계가 환경별로 달라집니다</span>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div data-guide-grid style="max-width: 1180px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 232px 1fr; gap: 52px;">
+
+    <!-- SIDEBAR -->
+    <aside data-guide-aside style="position: sticky; top: 124px; align-self: start; height: calc(100vh - 140px); overflow-y: auto; padding: 32px 0 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #ABA99E; margin: 0 0 14px 14px;">목차</div>
+      <nav style="display: flex; flex-direction: column; gap: 1px;">
+        <a data-spy="intro" href="#intro" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">시작하기 전에</a>
+        <a data-spy="env" href="#env" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">3.1 환경 준비 (WSL2)</a>
+        <a data-spy="locale" href="#locale" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">3.2 로케일 설정</a>
+        <a data-spy="install" href="#install" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">3.3–3.6 ROS2 설치</a>
+        <a data-spy="verify" href="#verify" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">3.7–3.8 설치 검증</a>
+        <a data-spy="gazebo" href="#gazebo" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">4.1 TurtleBot4·Gazebo</a>
+        <a data-spy="workspace" href="#workspace" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">4.2–4.5 워크스페이스</a>
+        <a data-spy="troubleshoot" href="#troubleshoot" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">트러블슈팅</a>
+        <a data-spy="checklist" href="#checklist" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">완료 체크리스트</a>
+      </nav>
+      <div style="margin: 20px 14px 0; padding: 14px; background: #FFFFFF; border: 1px solid #E7E4DB; border-radius: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 600; color: #5A5C66;">진행도</span>
+          <span data-progress-pct style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #0E9488;">0%</span>
+        </div>
+        <div style="height: 6px; background: #ECEAE1; border-radius: 99px; overflow: hidden;">
+          <div data-progress-bar style="height: 100%; width: 0%; background: #0E9488; border-radius: 99px; transition: width 0.4s ease;"></div>
+        </div>
+        <div data-progress-count style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #ABA99E; margin-top: 7px;">0 / 12</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main data-guide-main style="padding: 40px 0 96px; min-width: 0;">
+
+      <!-- INTRO -->
+      <section data-section="intro" id="intro" style="scroll-margin-top: 130px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 14px;">MODULE M8 · ROS2 기초 및 로봇 시스템 통합</div>
+        <h1 data-h1 style="font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 18px;">ROS2 Humble 환경설정<br>+ 실습 준비</h1>
+        <p style="font-size: 17px; line-height: 1.65; color: #5A5C66; max-width: 640px; margin: 0 0 28px;">WSL2 설치부터 ROS2 Humble · TurtleBot4 · Gazebo · colcon 워크스페이스까지. 이 문서의 모든 절차를 완료하면 <b style="color:#17181C; font-weight:600;">CP1 robot_mover 실습</b>을 바로 시작할 수 있습니다. 표준안 교재 3장 + 4장 통합 가이드.</p>
+
+        <!-- M7 → M8 continuity -->
+        <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M4 12h13M13 6l6 6-6 6" stroke="#0B7268" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>M7 → M8 연속성</b><br>M7에서 계산한 관절각·명령을 실제 ROS2 시스템으로 연결합니다. 노드·토픽·서비스·액션 통신을 이해하고, TF2 좌표계 트리를 구성하며, Gazebo 안에서 TurtleBot4가 SLAM 지도를 만들고 Nav2로 자율 주행하는 전체 파이프라인을 구현합니다. <b>연계: M7(FK/IK) → M8(ROS2 제어) → M13(물리 시뮬)</b></div>
+        </div>
+
+        <div style="display: flex; gap: 12px; background: #FEF6E0; border: 1px solid #F5E2AE; border-left: 3px solid #D97706; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 3 2 20h20L12 3Z" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #92600B;"><b>시작 전 확인 사항</b> — Python 기초(클래스·함수·조건문) 필수 · 터미널 기본 사용 필수 · M7 쿼터니언/TF2 기초 권장 · <b>Windows 사용자는 WSL2가 핵심</b>입니다. 위 <b>실행 환경</b> 토글로 본인 환경(WSL2 / Ubuntu 네이티브 / Docker)을 먼저 선택하세요.</div>
+        </div>
+
+        <div style="display: flex; gap: 12px; background: #E8F7EE; border: 1px solid #C5EBD2; border-left: 3px solid #15803D; border-radius: 12px; padding: 16px 18px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M20 6 9 17l-5-5" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #15803D;"><b>완료 기준</b> — 모두 통과하면 실습 진입: <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">locale</code> → en_US.UTF-8 · <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">talker/listener</code> Hello World 교환 · <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">ign gazebo --version</code> 6.x · <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">colcon build</code> 성공 · <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D5F0DF; padding:1px 5px; border-radius:4px;">ros2 run m8_robot robot_mover</code>. 맨 아래 12항목 체크리스트로 확인하세요.</div>
+        </div>
+      </section>
+
+      <!-- ============ 3.1 ENV PREP ============ -->
+      <section data-section="env" id="env" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 6px;">PART 1 · 3.1</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">환경 준비 — Ubuntu 22.04</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 24px;">ROS2 Humble은 <b>Ubuntu 22.04 (Jammy)</b> 공식 지원입니다. 본인 환경에 맞춰 Ubuntu 22.04 터미널에 도달하는 것이 이 절의 목표입니다.</p>
+
+        <!-- WSL2 -->
+        <div data-when="env=wsl">
+          <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#0B7268" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#0B7268" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>Windows 11 안내</b> — WSL이 내장되어 별도 설치가 불필요합니다. 기본 버전만 2로 설정하고 Ubuntu 22.04를 설치하면 됩니다. <b>PowerShell 또는 CMD를 반드시 관리자 권한으로 실행</b>하세요.</div>
+          </div>
+
+          <div style="position: relative; padding-left: 34px; border-left: 2px solid #EAE7DE; margin-left: 13px;">
+            <div style="position: relative; margin-bottom: 30px;">
+              <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">1</span>
+              <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 8px;">WSL 기본 버전 2로 설정</h4>
+              <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">PowerShell (관리자)</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+                <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E4E6F0;">wsl --set-default-version 2</pre>
+              </div>
+            </div>
+            <div style="position: relative; margin-bottom: 30px;">
+              <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">2</span>
+              <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 8px;">Ubuntu 22.04 배포판 설치</h4>
+              <p style="font-size: 15px; line-height: 1.7; color: #3A3B42; margin: 0 0 6px;">ROS2 Humble 공식 지원 버전입니다.</p>
+              <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">PowerShell (관리자)</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+                <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E4E6F0;">wsl --install -d Ubuntu-22.04
+
+# 여러 WSL 인스턴스 관리 시 이름 지정 설치
+wsl --install -d Ubuntu-22.04 --name Ubuntu-2204-ros2</pre>
+              </div>
+            </div>
+            <div style="position: relative;">
+              <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">3</span>
+              <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 8px;">사용자 계정 생성</h4>
+              <div style="display: flex; gap: 12px; background: #FEF6E0; border: 1px solid #F5E2AE; border-left: 3px solid #D97706; border-radius: 10px; padding: 14px 16px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 3 2 20h20L12 3Z" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <div style="font-size: 14px; line-height: 1.6; color: #92600B;">설치 중 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">Create a default Unix user account:</code> 프롬프트에서 사용자명을 입력합니다. <b>패스워드는 입력 시 화면에 표시되지 않습니다(정상).</b> 설치 후 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">/mnt/c/Users</code>가 아닌 홈(<code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">~</code>)으로 이동 후 작업을 시작하세요.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UBUNTU NATIVE -->
+        <div data-when="env=ubuntu" style="display:none;">
+          <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M20 6 9 17l-5-5" stroke="#0B7268" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>네이티브 Ubuntu 22.04 사용자</b> — WSL2 설치 단계는 건너뜁니다. 버전이 22.04(Jammy)인지만 확인하고 바로 3.2 로케일 설정으로 진행하세요.</div>
+          </div>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E4E6F0;">lsb_release -a
+# Distributor ID: Ubuntu
+# Release:        22.04   ← Jammy 확인
+
+# 22.04가 아니면 ROS2 Humble 미지원 — 22.04 설치 권장</pre>
+          </div>
+          <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 10px; padding: 14px 16px; margin: 14px 0 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #3730A3;">네이티브 환경은 GPU 드라이버가 직접 동작하므로 <b>3.9 Gazebo OpenGL 트러블슈팅이 대부분 불필요</b>합니다. 나머지 3.2~4.5 단계는 WSL2와 완전히 동일합니다.</div>
+          </div>
+        </div>
+
+        <!-- DOCKER -->
+        <div data-when="env=docker" style="display:none;">
+          <div style="display: flex; gap: 12px; background: #FEF6E0; border: 1px solid #F5E2AE; border-left: 3px solid #D97706; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 3 2 20h20L12 3Z" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #92600B;"><b>macOS·기타 — Docker 권장 경로</b> — ROS2는 macOS 네이티브를 공식 지원하지 않습니다. 공식 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">ros:humble</code> 컨테이너로 동일한 Ubuntu 22.04 환경을 사용합니다. <b>Gazebo GUI는 X11 포워딩(XQuartz)이 필요</b>해 난이도가 높으니, 가능하면 Ubuntu PC/WSL2를 권장합니다.</div>
+          </div>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">Terminal (Docker Desktop 설치 후)</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E4E6F0;"># 공식 ROS2 Humble + Gazebo 데스크톱 이미지 받기
+docker pull osrf/ros:humble-desktop-full
+
+# 컨테이너 실행 (워크스페이스 볼륨 마운트)
+docker run -it --name m8 \
+  -v ~/ros2_ws:/root/ros2_ws \
+  osrf/ros:humble-desktop-full bash
+
+# 컨테이너 안에서는 이미 ROS2가 설치되어 있으므로
+# 3.3~3.6 설치를 건너뛰고 3.7 검증부터 진행하세요.</pre>
+          </div>
+          <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 10px; padding: 14px 16px; margin: 14px 0 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #3730A3;"><code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">desktop-full</code> 이미지는 ROS2·RViz2·Gazebo가 미리 설치되어 있습니다. 이후 <b>3.8 M8 필수 패키지 설치 + 4장 워크스페이스</b> 단계만 동일하게 진행하면 됩니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3.2 LOCALE ============ -->
+      <section data-section="locale" id="locale" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 6px;">PART 1 · 3.2</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">로케일(Locale) 설정</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 20px;">ROS2는 <b>UTF-8 로케일</b>을 요구합니다. Ubuntu 22.04 터미널에서 아래 순서로 설정합니다.</p>
+
+        <div style="position: relative; padding-left: 34px; border-left: 2px solid #EAE7DE; margin-left: 13px;">
+          <div style="position: relative; margin-bottom: 30px;">
+            <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">1</span>
+            <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 8px;">홈 디렉터리 이동 후 locales 설치</h4>
+            <div style="display: flex; gap: 12px; background: #FEECEC; border: 1px solid #F9D2D2; border-left: 3px solid #DC2626; border-radius: 10px; padding: 13px 15px; margin: 0 0 10px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><circle cx="12" cy="12" r="9" stroke="#DC2626" stroke-width="1.6"/><path d="M12 7v6M12 16h.01" stroke="#DC2626" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <div style="font-size: 13.5px; line-height: 1.55; color: #991B1B;"><code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">/mnt/c/</code> 경로에서 작업하지 마세요. 반드시 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">cd ~</code>로 Linux 홈에서 진행합니다.</div>
+            </div>
+            <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">WSL Ubuntu / bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+              <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E4E6F0;">cd ~
+sudo apt update && sudo apt install -y locales</pre>
+            </div>
+          </div>
+          <div style="position: relative;">
+            <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">2</span>
+            <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 8px;">UTF-8 로케일 생성 및 적용</h4>
+            <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+              <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #E4E6F0;">sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+
+# 확인
+locale</pre>
+            </div>
+            <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 10px; padding: 14px 16px; margin: 12px 0 0;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#0B7268" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#0B7268" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>확인 포인트</b> — <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">LANG=en_US.UTF-8</code>이 출력되면 정상. <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">LC_ALL=</code>이 비어 있어도 LANG이 UTF-8이면 문제없습니다.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3.3-3.6 INSTALL ============ -->
+      <section data-section="install" id="install" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 6px;">PART 1 · 3.3 – 3.6</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">ROS2 Humble 설치</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 8px;">저장소 등록 → Desktop Full 설치 → Python 빌드 도구 → 환경 자동 소싱. <b>아래 명령은 WSL2 / Ubuntu 네이티브 공통</b>입니다. (Docker 사용자는 이미 설치되어 있으니 3.7 검증으로 건너뜁니다.)</p>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 26px 0 8px;">3.3 ROS2 공식 패키지 저장소 등록</h4>
+        <p style="font-size: 14.5px; line-height: 1.65; color: #5A5C66; margin: 0 0 8px;">ROS2 패키지는 Ubuntu 기본 저장소에 없습니다. GPG 키와 apt 소스를 등록합니다.</p>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — ① 필수 도구 + ② GPG 키</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;"># ① 필수 도구 설치
+sudo apt install -y software-properties-common curl gnupg
+
+# ② ROS2 GPG 키 다운로드 (패키지 서명 검증용)
+sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
+  -o /usr/share/keyrings/ros-archive-keyring.gpg
+ls -l /usr/share/keyrings/ros-archive-keyring.gpg   # 저장 확인</pre>
+        </div>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — ③ apt 소스 등록</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">echo "deb [arch=$(dpkg --print-architecture) \
+signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
+http://packages.ros.org/ros2/ubuntu \
+$(. /etc/os-release && echo $UBUNTU_CODENAME) main" \
+| sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
+
+cat /etc/apt/sources.list.d/ros2.list   # packages.ros.org 등록 확인</pre>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 28px 0 8px;">3.4 Humble Desktop Full 설치 <span style="font-size:12.5px; color:#0E9488; font-weight:600; background:#E2F6F2; padding:2px 9px; border-radius:6px; vertical-align:middle;">3~5분 소요</span></h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">sudo apt update
+
+# desktop-full = RViz2 + Gazebo 연동 + 전체 데모 도구
+sudo apt install -y ros-humble-desktop-full</pre>
+        </div>
+        <div style="display: flex; gap: 0; background: #fff; border: 1px solid #E7E4DB; border-radius: 10px; overflow: hidden; margin: 10px 0;">
+          <div style="flex: 1; padding: 12px 16px; border-right: 1px solid #EEE9DD;"><div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:700; color:#17181C;">ros-humble-desktop</div><div style="font-size:12.5px; color:#8A8C96; margin-top:2px;">기본 ROS2 + RViz2</div></div>
+          <div style="flex: 1; padding: 12px 16px; background:#F7FCFB;"><div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:700; color:#0E9488;">ros-humble-desktop-full ★</div><div style="font-size:12.5px; color:#5A5C66; margin-top:2px;">desktop + Gazebo 연동 + 전체 demo (이 교재)</div></div>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 28px 0 8px;">3.5 Python 빌드 도구 설치</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">sudo apt install -y \
+  python3-colcon-common-extensions \
+  python3-rosdep \
+  python3-argcomplete \
+  python3-pip \
+  python3-venv</pre>
+        </div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 10px; padding: 6px 4px; margin: 10px 0;">
+          <div style="display:flex; padding:8px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 240px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#17181C;">colcon-common-extensions</span><span style="font-size:13px; color:#5A5C66;">패키지 빌드 (colcon build)</span></div>
+          <div style="display:flex; padding:8px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 240px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#17181C;">rosdep</span><span style="font-size:13px; color:#5A5C66;">의존성 자동 설치 관리</span></div>
+          <div style="display:flex; padding:8px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 240px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#17181C;">argcomplete</span><span style="font-size:13px; color:#5A5C66;">ros2 명령 Tab 자동완성</span></div>
+          <div style="display:flex; padding:8px 14px;"><span style="flex:0 0 240px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#17181C;">pip / venv</span><span style="font-size:13px; color:#5A5C66;">Python 패키지·가상환경 관리</span></div>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 28px 0 8px;">3.6 환경 자동 소싱 (.bashrc)</h4>
+        <p style="font-size: 14.5px; line-height: 1.65; color: #5A5C66; margin: 0 0 8px;">매 터미널마다 ROS2 명령을 자동 로드하도록 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">.bashrc</code>에 등록합니다.</p>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+source ~/.bashrc   # 현재 터미널에 즉시 적용</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 10px; padding: 14px 16px; margin: 10px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#0B7268" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#0B7268" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">>> ~/.bashrc</code>는 파일 끝에 한 줄을 추가 → 새 터미널마다 자동 적용. <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">source ~/.bashrc</code>는 지금 열린 터미널에 즉시 반영합니다.</div>
+        </div>
+      </section>
+
+      <!-- ============ 3.7-3.8 VERIFY ============ -->
+      <section data-section="verify" id="verify" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 6px;">PART 1 · 3.7 – 3.8</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">설치 검증 — talker / listener</h2>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 12px 0 8px;">3.7 배포판 확인 + 통신 테스트</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — 배포판 확인</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">[ "$ROS_DISTRO" = "humble" ] && echo "ROS2 Humble: OK"</pre>
+        </div>
+        <p style="font-size: 14.5px; line-height: 1.65; color: #5A5C66; margin: 16px 0 6px;"><b>터미널 2개</b>로 발행(talker)·수신(listener) 노드를 실행합니다.</p>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — 터미널 1 / 터미널 2</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;"># 터미널 1 — Publisher (백그라운드)
+ros2 run demo_nodes_cpp talker &
+
+# 터미널 2 — Subscriber (수신 확인)
+ros2 run demo_nodes_py listener
+
+# 기대 출력:
+# [talker]  : Publishing: "Hello World: 1"
+# [listener]: I heard: [Hello World: 1]
+
+# 종료: kill -9 [talker PID]</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 10px; padding: 14px 16px; margin: 10px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#0B7268" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#0B7268" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>의미</b> — talker는 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">/chatter</code> 토픽에 1초마다 발행하는 Publisher, listener는 이를 구독하는 Subscriber. 이 테스트 성공 = <b>ROS2 DDS 통신 레이어가 정상 작동</b>한다는 확인입니다.</div>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 28px 0 8px;">3.8 M8 필수 패키지 설치</h4>
+        <p style="font-size: 14.5px; line-height: 1.65; color: #5A5C66; margin: 0 0 8px;">TurtleBot4 시뮬·Nav2·SLAM 실습에 필요한 패키지를 한 번에 설치합니다.</p>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">sudo apt install -y \
+  ros-humble-turtlebot4-simulator \
+  ros-humble-turtlebot4-navigation \
+  ros-humble-nav2-bringup \
+  ros-humble-slam-toolbox \
+  ros-humble-rviz2 \
+  ros-humble-teleop-twist-keyboard \
+  ros-humble-ros-ign-bridge \
+  gazebo</pre>
+        </div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 10px; padding: 4px; margin: 10px 0;">
+          <div style="display:flex; padding:9px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 210px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">gazebo</span><span style="flex:0 0 70px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#0E9488;">CP1~3</span><span style="font-size:12.5px; color:#5A5C66;">3D 물리 시뮬레이터 — TurtleBot4의 가상 세계</span></div>
+          <div style="display:flex; padding:9px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 210px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">ros-ign-bridge</span><span style="flex:0 0 70px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#0E9488;">CP1~3</span><span style="font-size:12.5px; color:#5A5C66;">ROS2 토픽 ↔ Gazebo 신호 양방향 변환</span></div>
+          <div style="display:flex; padding:9px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 210px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">turtlebot4-simulator</span><span style="flex:0 0 70px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#0E9488;">CP1~3</span><span style="font-size:12.5px; color:#5A5C66;">TurtleBot4 URDF 모델 + Gazebo 씬 + 런치</span></div>
+          <div style="display:flex; padding:9px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 210px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">slam-toolbox</span><span style="flex:0 0 70px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#0E9488;">CP2</span><span style="font-size:12.5px; color:#5A5C66;">LiDAR 데이터로 실시간 지도 생성</span></div>
+          <div style="display:flex; padding:9px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 210px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">nav2-bringup</span><span style="flex:0 0 70px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#0E9488;">CP3</span><span style="font-size:12.5px; color:#5A5C66;">Nav2 전체 스택 런치 파일 모음</span></div>
+          <div style="display:flex; padding:9px 14px;"><span style="flex:0 0 210px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">teleop-twist-keyboard</span><span style="flex:0 0 70px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#0E9488;">CP2</span><span style="font-size:12.5px; color:#5A5C66;">키보드 WASD로 로봇 수동 조종</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 4.1 GAZEBO ============ -->
+      <section data-section="gazebo" id="gazebo" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 6px;">PART 2 · 4.1</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">TurtleBot4 · Gazebo 검증</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 18px;">M8 실습의 핵심은 TurtleBot4를 Gazebo에서 구동하는 것입니다. 4개 레이어가 협력하여 시뮬레이션을 구성합니다.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px;">
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:14px 16px;"><div style="font-size:11px; font-family:'JetBrains Mono',monospace; color:#0E9488; font-weight:700; margin-bottom:4px;">① 시뮬레이터</div><div style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;">gazebo</div></div>
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:14px 16px;"><div style="font-size:11px; font-family:'JetBrains Mono',monospace; color:#0E9488; font-weight:700; margin-bottom:4px;">② 로봇 모델</div><div style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;">turtlebot4-simulator</div></div>
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:14px 16px;"><div style="font-size:11px; font-family:'JetBrains Mono',monospace; color:#0E9488; font-weight:700; margin-bottom:4px;">③ 지도 생성</div><div style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;">slam-toolbox</div></div>
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:14px 16px;"><div style="font-size:11px; font-family:'JetBrains Mono',monospace; color:#0E9488; font-weight:700; margin-bottom:4px;">④ 자율주행</div><div style="font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;">nav2-bringup</div></div>
+        </div>
+        <p style="font-size: 13.5px; color: #8A8C96; margin: 0 0 22px;">ROS2 ↔ Gazebo 브릿지(<code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#ECEAE1; padding:1px 5px; border-radius:4px;">ros-ign-bridge</code>)가 4개 레이어를 연결합니다.</p>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 6px 0 8px;">4.1.1 Gazebo 버전 검증</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">ign gazebo --version
+# 기대 출력: Gazebo Sim, version 6.x.x
+
+# 빈 씬 실행 테스트
+ign gazebo empty.sdf
+
+# WSL2에서 GUI 안 열릴 경우 (소프트웨어 렌더링)
+export LIBGL_ALWAYS_SOFTWARE=1 && ign gazebo empty.sdf</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #FEF6E0; border: 1px solid #F5E2AE; border-left: 3px solid #D97706; border-radius: 10px; padding: 14px 16px; margin: 10px 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 3 2 20h20L12 3Z" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #92600B;"><b>ign gazebo vs gz sim 혼동 주의</b> — Ignition Fortress(v6, 이 교재)는 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">ign gazebo empty.sdf</code>, 최신 Gazebo Garden(v7+)은 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">gz sim empty.sdf</code>. <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">gz sim</code> "Command not found"는 정상 — 이 교재는 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">ign gazebo</code>를 씁니다.</div>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 24px 0 8px;">4.1.2 TurtleBot4 첫 실행 검증</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — 터미널 1 / 터미널 2</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;"># 터미널 1: TurtleBot4 Gazebo 시뮬레이션 실행
+source /opt/ros/humble/setup.bash
+ros2 launch turtlebot4_ignition_bringup turtlebot4_ignition.launch.py
+
+# 터미널 2: 토픽 정상 발행 확인
+ros2 topic list | grep -E "cmd_vel|scan|odom"
+# 기대 출력: /cmd_vel  /scan  /odom</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #FEF6E0; border: 1px solid #F5E2AE; border-left: 3px solid #D97706; border-radius: 10px; padding: 14px 16px; margin: 10px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 3 2 20h20L12 3Z" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #92600B;"><b>첫 실행 시 에셋 다운로드로 1~5분 소요</b> — TurtleBot4 모델이 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F8E8BE; padding:1px 5px; border-radius:4px;">~/.gz/fuel</code>에 캐시됩니다(최초 1회). "Downloading model" 메시지가 흐르면 정상 다운로드 중입니다.</div>
+        </div>
+      </section>
+
+      <!-- ============ 4.2-4.5 WORKSPACE ============ -->
+      <section data-section="workspace" id="workspace" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 6px;">PART 2 · 4.2 – 4.5</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 12px;">워크스페이스 & 패키지 설정</h2>
+
+        <div style="display: flex; gap: 12px; background: #FEECEC; border: 1px solid #F9D2D2; border-left: 3px solid #DC2626; border-radius: 10px; padding: 14px 16px; margin: 0 0 18px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><circle cx="12" cy="12" r="9" stroke="#DC2626" stroke-width="1.6"/><path d="M12 7v6M12 16h.01" stroke="#DC2626" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #991B1B;"><b>/mnt/c/ 경로에 워크스페이스를 만들면 안 됩니다 (WSL2)</b> — Windows 마운트 경로에서 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">colcon build</code> 시 속도가 10~30배 느리고 symlink·권한 오류가 납니다. 반드시 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">~/ros2_ws</code> (Linux 홈) 아래에 생성하세요.</div>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 6px 0 8px;">4.2 워크스페이스 + m8_robot 패키지 생성</h4>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — 처음 한 번만</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">cd ~ && pwd                  # → /home/사용자이름
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+
+ros2 pkg create --build-type ament_python m8_robot \
+  --dependencies rclpy geometry_msgs nav_msgs tf2_ros \
+  tf2_geometry_msgs nav2_msgs action_msgs \
+  sensor_msgs visualization_msgs</pre>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 24px 0 8px;">디렉터리 구조 — 각 폴더의 역할</h4>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px; margin: 8px 0;">
+          <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.75; color: #3A3B42;">~/ros2_ws/                  ← 워크스페이스 루트 (colcon build 위치)
+├── src/                    ← 소스 코드 (직접 편집)
+│   └── m8_robot/           ← 패키지 루트
+│       ├── m8_robot/       ← Python 모듈 (노드 .py)
+│       │   ├── __init__.py
+│       │   ├── robot_mover.py   ← CP1: 직진/회전 제어
+│       │   └── nav2_client.py   ← CP3: 자율 내비게이션
+│       ├── package.xml     ← 메타데이터 + 의존성
+│       ├── setup.py        ← 진입점 등록 <span style="color:#E0A458;">★핵심★</span>
+│       └── setup.cfg       ← colcon 빌드 옵션
+├── build/                  ← 빌드 중간물 (자동, 수정 X)
+├── install/                ← 설치 결과 (source 대상)
+└── log/                    ← 빌드 로그</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 10px; padding: 14px 16px; margin: 10px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#0B7268" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#0B7268" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>어디서 무엇을 하는가</b> — 코드 편집: <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">src/m8_robot/m8_robot/*.py</code> · 노드 추가 시 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">setup.py</code> 수정 · <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">colcon build</code>는 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">~/ros2_ws/</code> 루트에서만 · 빌드 후 매번 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">source install/setup.bash</code>. <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">build/install/log</code>는 자동 생성 — 직접 편집 금지.</div>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 26px 0 8px;">4.4 setup.py — 노드 진입점 등록 <span style="font-size:12.5px; color:#D97706; font-weight:600; background:#FEF6E0; padding:2px 9px; border-radius:6px; vertical-align:middle;">★ 핵심</span></h4>
+        <p style="font-size: 14.5px; line-height: 1.65; color: #5A5C66; margin: 0 0 8px;">노드를 추가할 때마다 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">entry_points</code>를 수정해야 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ros2 run</code>이 동작합니다.</p>
+        <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">~/ros2_ws/src/m8_robot/setup.py</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+          <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">from setuptools import setup
+import os
+from glob import glob
+
+package_name = "m8_robot"   # 폴더명·package.xml과 반드시 일치
+
+setup(
+    name=package_name,
+    version="0.0.1",
+    packages=[package_name],
+    data_files=[
+        ("share/ament_index/resource_index/packages",
+         ["resource/" + package_name]),
+        ("share/" + package_name, ["package.xml"]),
+        (os.path.join("share", package_name, "launch"),
+         glob(os.path.join("launch", "*.launch.py"))),
+    ],
+    install_requires=["setuptools"],
+    zip_safe=True,
+    maintainer="student",
+    maintainer_email="student@example.com",
+    description="M8 ROS2 실습 패키지",
+    license="Apache-2.0",
+    tests_require=["pytest"],
+    # ── 노드 진입점 등록 (★ 가장 중요) ──
+    entry_points={
+        "console_scripts": [
+            # "실행명령 = 패키지.파일명:함수명"
+            "robot_mover = m8_robot.robot_mover:main",
+            "nav2_client = m8_robot.nav2_client:main",
+        ],
+    },
+)</pre>
+        </div>
+        <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 10px; padding: 14px 16px; margin: 10px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #3730A3;"><b>entry_points 형식 분해</b> — <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">"robot_mover = m8_robot.robot_mover:main"</code> → <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">ros2 run m8_robot robot_mover</code> 실행 시 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">m8_robot/robot_mover.py</code>의 <code style="font-family:'JetBrains Mono',monospace; font-size:12px; background:#E0E6FF; padding:1px 5px; border-radius:4px;">def main():</code>이 호출됩니다.</div>
+        </div>
+
+        <h4 style="font-size: 16px; font-weight: 700; margin: 26px 0 8px;">4.5 노드 추가 → 빌드 → 실행 표준 워크플로우</h4>
+        <p style="font-size: 14.5px; line-height: 1.65; color: #5A5C66; margin: 0 0 12px;">새 노드를 만들 때마다 반드시 이 4단계 순서를 따릅니다.</p>
+        <div style="position: relative; padding-left: 34px; border-left: 2px solid #EAE7DE; margin-left: 13px;">
+          <div style="position: relative; margin-bottom: 22px;">
+            <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">1</span>
+            <h5 style="font-size: 15px; font-weight: 700; margin: 0 0 5px;">.py 노드 파일 작성</h5>
+            <p style="font-size: 14px; line-height: 1.6; color: #5A5C66; margin: 0;"><code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#ECEAE1; padding:1px 5px; border-radius:4px;">~/ros2_ws/src/m8_robot/m8_robot/</code>에 저장. 파일 내 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#ECEAE1; padding:1px 5px; border-radius:4px;">def main(args=None):</code> 함수가 반드시 있어야 합니다.</p>
+          </div>
+          <div style="position: relative; margin-bottom: 22px;">
+            <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">2</span>
+            <h5 style="font-size: 15px; font-weight: 700; margin: 0 0 5px;">setup.py entry_points에 노드 등록 <span style="color:#DC2626; font-size:12.5px;">★ 빠뜨리면 ros2 run 실패</span></h5>
+            <p style="font-size: 14px; line-height: 1.6; color: #5A5C66; margin: 0;"><code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#ECEAE1; padding:1px 5px; border-radius:4px;">"robot_mover = m8_robot.robot_mover:main",</code> 한 줄 추가.</p>
+          </div>
+          <div style="position: relative; margin-bottom: 22px;">
+            <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">3</span>
+            <h5 style="font-size: 15px; font-weight: 700; margin: 0 0 5px;">colcon build (워크스페이스 루트에서)</h5>
+            <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 6px 0; border: 1px solid #2A2C3A;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+              <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">cd ~/ros2_ws
+
+# 특정 패키지만 + 심볼릭 링크 (개발 중 권장)
+colcon build --packages-select m8_robot --symlink-install</pre>
+            </div>
+          </div>
+          <div style="position: relative;">
+            <span style="position: absolute; left: -47px; top: -3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 2px solid #0E9488; color: #0E9488; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center;">4</span>
+            <h5 style="font-size: 15px; font-weight: 700; margin: 0 0 5px;">source + ros2 run</h5>
+            <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 6px 0; border: 1px solid #2A2C3A;">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+              <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;"># ★ 빠뜨리면 "Package not found" 발생
+source ~/ros2_ws/install/setup.bash
+ros2 run m8_robot robot_mover
+ros2 node list   # → /robot_mover</pre>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 10px; padding: 14px 16px; margin: 16px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#0B7268" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#0B7268" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>--symlink-install</b> — src/의 .py 수정이 재빌드 없이 즉시 반영됩니다. 단, <b>entry_points 추가·package.xml 수정 시에는 반드시 colcon build 재실행</b>.</div>
+        </div>
+      </section>
+
+      <!-- ============ TROUBLESHOOT ============ -->
+      <section data-section="troubleshoot" id="troubleshoot" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #0E9488; margin-bottom: 6px;">트러블슈팅</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px;">자주 발생하는 오류</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 18px;">설치·빌드·Gazebo 오류와 해결법. 증상·키워드로 검색하세요.</p>
+
+        <div style="position: relative; margin-bottom: 18px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="7" stroke="#ABA99E" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="#ABA99E" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input data-ts-input type="text" placeholder="오류 메시지나 키워드 검색 (예: colcon, Gazebo, OpenGL, Package not found)" style="width: 100%; box-sizing: border-box; padding: 13px 16px 13px 42px; border: 1px solid #E7E4DB; border-radius: 12px; font-family: Pretendard, sans-serif; font-size: 14.5px; background: #fff; color: #17181C; outline: none;" style-focus="border-color: #0E9488; box-shadow: 0 0 0 3px rgba(14,148,132,0.12);">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">No executable found for "robot_mover"</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> entry_points 미등록. <b style="color:#15803D;">해결</b> setup.py에 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">"robot_mover = m8_robot.robot_mover:main"</code> 추가 후 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">colcon build</code> 재실행</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">Package "m8_robot" not found</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> install 소싱 누락. <b style="color:#15803D;">해결</b> 빌드 후 반드시 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">source ~/ros2_ws/install/setup.bash</code></div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">ModuleNotFoundError: No module named ...</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> .py 파일명과 setup.py 등록 이름 불일치. <b style="color:#15803D;">해결</b> 파일명·등록명 일치 확인</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">AttributeError: has no attribute 'main'</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">def main():</code> 함수 미존재/이름 오류. <b style="color:#15803D;">해결</b> 파일 내 함수명 확인</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">colcon build 후 코드 변경 미반영</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">--symlink-install</code> 없이 빌드. <b style="color:#15803D;">해결</b> 옵션 추가 재빌드 후 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">source install/setup.bash</code></div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">Gazebo 검은 화면 / OpenGL context 실패 (WSL2)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> WSL2 Mesa 드라이버 손상 — GPU 렌더링 불가. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">sudo apt install --reinstall libgl1-mesa-dri libglx-mesa0 libgl1-mesa-glx</code> → <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">echo 'export LIBGL_ALWAYS_SOFTWARE=1' >> ~/.bashrc</code> → PowerShell <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">wsl --shutdown</code></div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">GUI 창이 즉시 닫힘 (DISPLAY)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> DISPLAY 변수 미설정. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}'):0</code></div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">gz sim: Command not found</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 명령어 혼동 (정상). <b style="color:#15803D;">해결</b> 이 교재는 Ignition Fortress v6 → <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">ign gazebo</code> 사용</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">colcon build 매우 느림 / symlink 오류</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">/mnt/c/</code>에서 빌드. <b style="color:#15803D;">해결</b> 워크스페이스를 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">~/ros2_ws</code> (Linux 홈)로 이동</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">ros2: command not found (새 터미널)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> .bashrc 소싱 누락. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc && source ~/.bashrc</code></div>
+          </div>
+          <div data-ts-empty style="display: none; text-align: center; padding: 30px; color: #ABA99E; font-size: 14px;">검색 결과가 없습니다. 다른 키워드로 시도하세요.</div>
+        </div>
+      </section>
+
+      <!-- ============ CHECKLIST ============ -->
+      <section data-section="checklist" id="checklist" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px;">완료 체크리스트</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 20px;">항목을 누르면 체크되고 진행도가 이 브라우저에 저장됩니다. 12개 모두 통과하면 <b>CP1 robot_mover 실습</b> 진입 가능.</p>
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #0E9488; margin: 0 0 8px;">PART 1 — 3장 환경설정</div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px;">
+          <div data-check="m8-c1" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">WSL2 버전 2 설정 + Ubuntu 22.04 설치 완료</span></div>
+          <div data-check="m8-c2" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">locale</code> → LANG=en_US.UTF-8 확인</span></div>
+          <div data-check="m8-c3" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ros2.list</code>에 packages.ros.org 등록 확인</span></div>
+          <div data-check="m8-c4" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ros-humble-desktop-full</code> 설치 완료</span></div>
+          <div data-check="m8-c5" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">colcon·rosdep 빌드 도구 + <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">.bashrc</code> 소싱 등록</span></div>
+          <div data-check="m8-c6" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">talker/listener</code> Hello World 메시지 교환 확인</span></div>
+          <div data-check="m8-c7" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">M8 필수 패키지(turtlebot4-simulator 등) 설치 완료</span></div>
+        </div>
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #0E9488; margin: 0 0 8px;">PART 2 — 4장 실습 준비</div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+          <div data-check="m8-c8" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ign gazebo --version</code> → version 6.x 출력</span></div>
+          <div data-check="m8-c9" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">TurtleBot4 시뮬 실행 → <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">/cmd_vel /scan /odom</code> 확인</span></div>
+          <div data-check="m8-c10" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">~/ros2_ws/src/m8_robot/</code> 구조 + package.xml 의존성 확인</span></div>
+          <div data-check="m8-c11" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">setup.py entry_points 등록 + <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">colcon build --symlink-install</code> 성공</span></div>
+          <div data-check="m8-c12" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">source install/setup.bash</code> → <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ros2 node list</code> → /robot_mover</span></div>
+        </div>
+
+        <div style="display: flex; gap: 12px; background: #ECFBF7; border: 1px solid #C5EDE5; border-left: 3px solid #0E9488; border-radius: 12px; padding: 16px 18px; margin: 22px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M4 12h13M13 6l6 6-6 6" stroke="#0B7268" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #0B6258;"><b>다음 단계 — CP1 실습</b> — robot_mover.py 노드로 TurtleBot4를 "전진 5초 → 회전 2초 → 정지" 제어합니다. <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#D2F1EA; padding:1px 5px; border-radius:4px;">setup.py 등록 → colcon build → source → ros2 run</code> 흐름을 CP1~CP3에서 반복합니다.</div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+          <a href="M13.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #17181C; color: #fff; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">다음: M13 물리 시뮬레이션 <span>→</span></a>
+          <a href="M7.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E7E4DB; color: #17181C; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">← M7 가이드</a>
+          <a href="index.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E7E4DB; color: #17181C; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">개요로 돌아가기</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+
+  async componentDidMount() {
+    try {
+      const g = await import("./guide.js");
+      g.wireGuidePage(this.rootRef.current, "m8", "#0E9488");
+    } catch (e) {
+      console.error("guide wiring failed", e);
+    }
+  }
+
+  renderVals() {
+    return { rootRef: this.rootRef };
+  }
+}
+</script>
+</body>
+</html>

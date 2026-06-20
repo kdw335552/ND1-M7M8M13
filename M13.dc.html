@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #F4F2EC; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #E6D9FF; }
+    a { text-decoration: none; color: inherit; }
+    [data-guide-main] pre::-webkit-scrollbar { height: 8px; }
+    [data-guide-main] pre::-webkit-scrollbar-thumb { background: #3A3D52; border-radius: 8px; }
+    @media (max-width: 900px) {
+      [data-guide-grid] { grid-template-columns: 1fr !important; gap: 0 !important; }
+      [data-guide-aside] { display: none !important; }
+      [data-h1] { font-size: 32px !important; }
+      [data-guide-main] { padding-top: 12px !important; }
+      [data-osbar-inner] { flex-wrap: wrap !important; height: auto !important; padding: 10px 20px !important; gap: 10px !important; }
+    }
+  </style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="font-family: Pretendard, sans-serif; color: #17181C; min-height: 100vh; background: radial-gradient(900px 460px at 90% -10%, rgba(124,58,237,0.07), transparent 60%), #F4F2EC;">
+
+  <!-- TOP BAR -->
+  <header style="position: sticky; top: 0; z-index: 60; backdrop-filter: saturate(160%) blur(12px); background: rgba(244,242,236,0.85); border-bottom: 1px solid #E7E4DB;">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="index.dc.html" style="display: flex; align-items: center; gap: 10px;">
+        <span style="width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg, #7C3AED, #2563EB); display: inline-flex; align-items: center; justify-content: center;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="7" r="3.2" stroke="#fff" stroke-width="1.7"/><path d="M12 10.5V14M6.5 20l3-6h5l3 6M4.5 20h15" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #5A5C66;">ND1<span style="color: #C7C3B8;"> / </span><span style="color:#17181C;">M13</span></span>
+      </a>
+      <nav style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; white-space: nowrap;">
+        <a href="index.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">개요</a>
+        <a href="M7.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">M7</a>
+        <a href="M8.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #5A5C66;">M8</a>
+        <a href="M13.dc.html" style="padding: 7px 12px; border-radius: 8px; color: #17181C; background: #F1E9FE;">M13</a>
+        <a href="M13_Labs.dc.html" style="padding: 7px 11px; border-radius: 8px; color: #7C3AED;">실습</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TRACK SELECT SUB-BAR -->
+  <div style="position: sticky; top: 60px; z-index: 55; background: rgba(244,242,236,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #E7E4DB;">
+    <div data-osbar-inner style="max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 52px; display: flex; align-items: center; gap: 14px;">
+      <span style="font-size: 12.5px; font-weight: 600; color: #8A8C96;">실행 트랙</span>
+      <div style="display: inline-flex; background: #ECEAE1; border-radius: 9px; padding: 3px; gap: 2px;">
+        <button data-toggle="track" data-value="a" style="border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 7px; background: transparent; color: #5A5C66;">🅐 Pure Python</button>
+        <button data-toggle="track" data-value="b" style="border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 6px 13px; border-radius: 7px; background: transparent; color: #5A5C66;">🅑 Gazebo</button>
+      </div>
+      <span style="font-size: 12px; color: #ABA99E; margin-left: auto;">평가 제출은 Track A · Gazebo 심화는 Track B</span>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div data-guide-grid style="max-width: 1180px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 232px 1fr; gap: 52px;">
+
+    <!-- SIDEBAR -->
+    <aside data-guide-aside style="position: sticky; top: 124px; align-self: start; height: calc(100vh - 140px); overflow-y: auto; padding: 32px 0 40px;">
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #ABA99E; margin: 0 0 14px 14px;">목차</div>
+      <nav style="display: flex; flex-direction: column; gap: 1px;">
+        <a data-spy="intro" href="#intro" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">시작하기 전에</a>
+        <a data-spy="tracks" href="#tracks" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">트랙 선택</a>
+        <a data-spy="env" href="#env" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">환경 설치</a>
+        <a data-spy="run" href="#run" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">실험 실행</a>
+        <a data-spy="results" href="#results" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">결과물 & 핵심 수치</a>
+        <a data-spy="troubleshoot" href="#troubleshoot" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">트러블슈팅</a>
+        <a data-spy="checklist" href="#checklist" style="font-size: 13.5px; color: #8A8C96; font-weight: 500; padding: 7px 14px; border-left: 2px solid transparent;">완료 체크리스트</a>
+      </nav>
+      <div style="margin: 20px 14px 0; padding: 14px; background: #FFFFFF; border: 1px solid #E7E4DB; border-radius: 12px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <span style="font-size: 12px; font-weight: 600; color: #5A5C66;">진행도</span>
+          <span data-progress-pct style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #7C3AED;">0%</span>
+        </div>
+        <div style="height: 6px; background: #ECEAE1; border-radius: 99px; overflow: hidden;">
+          <div data-progress-bar style="height: 100%; width: 0%; background: #7C3AED; border-radius: 99px; transition: width 0.4s ease;"></div>
+        </div>
+        <div data-progress-count style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #ABA99E; margin-top: 7px;">0 / 11</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main data-guide-main style="padding: 40px 0 96px; min-width: 0;">
+
+      <!-- INTRO -->
+      <section data-section="intro" id="intro" style="scroll-margin-top: 130px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: #7C3AED; margin-bottom: 14px;">MODULE M13 · 물리 시뮬레이션 기초</div>
+        <h1 data-h1 style="font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 18px;">Sim-to-Real 실험<br>환경설정 + 실행 가이드</h1>
+        <p style="font-size: 17px; line-height: 1.65; color: #5A5C66; max-width: 640px; margin: 0 0 28px;">마찰계수(μ) · 타임스텝(Δt) · 센서 노이즈(σ) 3가지 파라미터가 <b style="color:#17181C; font-weight:600;">Sim-to-Real 갭</b>에 미치는 영향을 수치 실험과 Gazebo 시뮬레이터로 측정합니다. M7 환경을 그대로 재사용합니다.</p>
+
+        <div style="display: flex; gap: 12px; background: #F5F0FF; border: 1px solid #E3D2FC; border-left: 3px solid #7C3AED; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#6D28D9" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#6D28D9" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #5B21B6;"><b>2가지 실행 트랙 — 어떤 걸 선택할지 모르겠으면 Track A로 시작하세요.</b><br>위 <b>실행 트랙</b> 토글로 전환하면 설치·실행·결과물 절차가 트랙에 맞게 바뀝니다. Track A는 Python만으로 평가 제출이 가능하고, Track B는 ROS2+Gazebo로 심화·포트폴리오용입니다.</div>
+        </div>
+
+        <!-- 3 experiments -->
+        <h4 style="font-size: 16px; font-weight: 700; margin: 24px 0 10px;">3가지 실험</h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:16px 18px;"><div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7C3AED; font-weight:700; margin-bottom:6px;">실험 1 · 마찰 μ</div><div style="font-size:14px; font-weight:600; margin-bottom:3px;">Euler vs RK4 / 경사면</div><div style="font-size:12.5px; color:#8A8C96; line-height:1.5;">적분기 정확도와 마찰 임계각</div></div>
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:16px 18px;"><div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7C3AED; font-weight:700; margin-bottom:6px;">실험 2 · 타임스텝 Δt</div><div style="font-size:14px; font-weight:600; margin-bottom:3px;">수치 안정성</div><div style="font-size:12.5px; color:#8A8C96; line-height:1.5;">Δt에 따른 에너지 오차</div></div>
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:12px; padding:16px 18px;"><div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#7C3AED; font-weight:700; margin-bottom:6px;">실험 3 · 노이즈 σ</div><div style="font-size:14px; font-weight:600; margin-bottom:3px;">Sim-to-Real 갭</div><div style="font-size:12.5px; color:#8A8C96; line-height:1.5;">관성 오차·IMU 노이즈 영향</div></div>
+        </div>
+      </section>
+
+      <!-- TRACKS -->
+      <section data-section="tracks" id="tracks" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7C3AED; margin-bottom: 6px;">트랙 비교</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 18px;">Track A vs Track B</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+          <div style="background:#fff; border:1px solid #E3D2FC; border-radius:16px; padding:22px;">
+            <div style="display:flex; align-items:center; gap:9px; margin-bottom:12px;"><span style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#7C3AED; background:#F1E9FE; padding:4px 10px; border-radius:7px;">🅐 Track A</span><span style="font-size:12px; font-weight:600; color:#15803D; background:#E8F7EE; padding:3px 9px; border-radius:6px;">평가 제출 기본</span></div>
+            <div style="font-size:17px; font-weight:700; margin-bottom:6px;">Pure Python</div>
+            <p style="font-size:13.5px; line-height:1.6; color:#5A5C66; margin:0 0 12px;">Gazebo 불필요. numpy·scipy·matplotlib만으로 3실험을 구현·실행합니다.</p>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5A5C66; background:#F8F5FF; border-radius:8px; padding:9px 12px;">필요 환경: Python 3.10만</div>
+          </div>
+          <div style="background:#fff; border:1px solid #E7E4DB; border-radius:16px; padding:22px;">
+            <div style="display:flex; align-items:center; gap:9px; margin-bottom:12px;"><span style="font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; color:#5A5C66; background:#ECEAE1; padding:4px 10px; border-radius:7px;">🅑 Track B</span><span style="font-size:12px; font-weight:600; color:#92600B; background:#FEF6E0; padding:3px 9px; border-radius:6px;">심화·포트폴리오</span></div>
+            <div style="font-size:17px; font-weight:700; margin-bottom:6px;">Gazebo 시뮬레이션</div>
+            <p style="font-size:13.5px; line-height:1.6; color:#5A5C66; margin:0 0 12px;">ROS2+Gazebo로 TurtleBot4 시뮬 bag을 녹화·분석합니다. (M8 환경 필요)</p>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5A5C66; background:#F4F2EC; border-radius:8px; padding:9px 12px;">필요: Ubuntu 22.04 · ROS2 Humble · Gazebo 6.x</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; background: #EEF2FF; border: 1px solid #DCE3FF; border-left: 3px solid #4338CA; border-radius: 10px; padding: 14px 16px; margin: 16px 0 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#4338CA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #3730A3;"><b>권장 순서</b> — 먼저 <b>Track A로 평가를 제출</b>한 뒤, 여유가 있으면 Track B로 같은 현상을 실제 물리 엔진에서 재현해 포트폴리오로 확장하세요. 아래 모든 절차는 위 토글에 따라 전환됩니다.</div>
+        </div>
+      </section>
+
+      <!-- ENV -->
+      <section data-section="env" id="env" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7C3AED; margin-bottom: 6px;">환경 설치</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 18px;">실행 환경 준비</h2>
+
+        <!-- TRACK A ENV -->
+        <div data-when="track=a">
+          <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 16px;">Track A는 ROS2에 의존하지 않으므로 <b>가상환경(venv)으로 PC 환경을 격리</b>하는 것을 권장합니다. (M7에서 만든 환경을 재사용해도 됩니다.)</p>
+          <h4 style="font-size: 16px; font-weight: 700; margin: 6px 0 8px;">권장 — venv 사용</h4>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — Track A 권장</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;"># 가상환경 생성 및 활성화
+python3 -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+
+# 패키지 설치 (numpy>=1.21, scipy>=1.7, matplotlib>=3.5, pytest>=7.0)
+pip install -r requirements.txt
+
+# 종료 후
+deactivate</pre>
+          </div>
+          <div style="display: flex; gap: 12px; background: #F5F0FF; border: 1px solid #E3D2FC; border-left: 3px solid #7C3AED; border-radius: 10px; padding: 14px 16px; margin: 10px 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#6D28D9" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#6D28D9" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #5B21B6;"><b>venv vs 전역 설치</b> — venv는 다른 프로젝트와 충돌이 없고 삭제가 간단합니다(<code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#EBE0FF; padding:1px 5px; border-radius:4px;">rm -rf venv/</code>). 전역 설치는 빠르지만 시스템 패키지에 영향을 줄 수 있습니다.</div>
+          </div>
+          <h4 style="font-size: 16px; font-weight: 700; margin: 18px 0 8px;">대안 — 전역 설치 (venv 없이)</h4>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">pip3 install -r requirements.txt --break-system-packages</pre>
+          </div>
+        </div>
+
+        <!-- TRACK B ENV -->
+        <div data-when="track=b" style="display:none;">
+          <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 14px;">Track B는 <b>M8에서 구축한 ROS2 Humble + Gazebo 환경</b>이 필요합니다. (아직이라면 먼저 <a href="M8.dc.html" style="color:#7C3AED; font-weight:600; border-bottom:1px solid #D6BFFF;">M8 가이드</a>를 완료하세요.)</p>
+          <div style="display: flex; gap: 12px; background: #FEECEC; border: 1px solid #F9D2D2; border-left: 3px solid #DC2626; border-radius: 10px; padding: 14px 16px; margin: 0 0 16px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><circle cx="12" cy="12" r="9" stroke="#DC2626" stroke-width="1.6"/><path d="M12 7v6M12 16h.01" stroke="#DC2626" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #991B1B;"><b>Track B는 venv 사용 불가</b> — ROS2는 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">source /opt/ros/humble/setup.bash</code>로 Python 환경을 관리합니다. venv 활성화 상태에서는 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">rclpy·rosbags</code>가 격리되어 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">ModuleNotFoundError</code>가 납니다. <b>반드시 시스템 Python(전역)을 사용하세요.</b></div>
+          </div>
+
+          <h4 style="font-size: 16px; font-weight: 700; margin: 6px 0 8px;">패키지 설치</h4>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — Track B</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">sudo apt install -y ros-humble-ros-gz-sim ros-humble-ros-gz-bridge
+sudo apt install -y ros-humble-turtlebot4-simulator
+pip3 install -r requirements.txt --break-system-packages</pre>
+          </div>
+
+          <h4 style="font-size: 16px; font-weight: 700; margin: 22px 0 8px;">⚠ 필수 — IGN_GAZEBO_RESOURCE_PATH 등록</h4>
+          <p style="font-size: 14.5px; line-height: 1.65; color: #5A5C66; margin: 0 0 8px;">실험 1(마찰)은 TurtleBot4가 필요합니다. <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ros2 launch</code>는 자동 설정하지만 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ign gazebo</code> 직접 실행 시 아래 설정이 필요합니다. <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">~/.bashrc</code>에 한 번만 등록하세요.</p>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — 한 번만</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0BF; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">source /opt/ros/humble/setup.bash
+
+python3 - << 'EOF' >> ~/.bashrc
+import os
+from pathlib import Path
+from ament_index_python.packages import get_package_share_directory
+
+tb4         = get_package_share_directory('turtlebot4_ignition_bringup')
+irobot      = get_package_share_directory('irobot_create_ignition_bringup')
+tb4_desc    = get_package_share_directory('turtlebot4_description')
+irobot_desc = get_package_share_directory('irobot_create_description')
+
+path = ':'.join([
+    os.path.join(tb4, 'worlds'),
+    os.path.join(irobot, 'worlds'),
+    str(Path(tb4_desc).parent.resolve()),
+    str(Path(irobot_desc).parent.resolve()),
+])
+print('\n# M13 Track B — TurtleBot4 Gazebo Resource Path')
+print(f'export IGN_GAZEBO_RESOURCE_PATH={path}')
+EOF
+
+source ~/.bashrc</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- RUN -->
+      <section data-section="run" id="run" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7C3AED; margin-bottom: 6px;">실험 실행</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px;">실험 실행 절차</h2>
+
+        <div style="display: flex; gap: 12px; background: #FEECEC; border: 1px solid #F9D2D2; border-left: 3px solid #DC2626; border-radius: 10px; padding: 14px 16px; margin: 14px 0 20px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><circle cx="12" cy="12" r="9" stroke="#DC2626" stroke-width="1.6"/><path d="M12 7v6M12 16h.01" stroke="#DC2626" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <div style="font-size: 14px; line-height: 1.6; color: #991B1B;"><b>반드시 템플릿 루트에서 실행</b> — 모든 명령은 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">cd nd1_m13_template</code> 후 실행하세요. 다른 위치에서 실행하면 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">ModuleNotFoundError: sdf_utils</code>가 발생합니다.</div>
+        </div>
+
+        <!-- TRACK A RUN -->
+        <div data-when="track=a">
+          <h4 style="font-size: 16px; font-weight: 700; margin: 6px 0 8px;">한 줄 재현 (전체 실행)</h4>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — Track A</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">cd nd1_m13_template && bash run.sh python</pre>
+          </div>
+          <h4 style="font-size: 16px; font-weight: 700; margin: 22px 0 8px;">개별 실행 — 3실험 (각 TODO 구현 필요)</h4>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">python3 python/exp1_euler_rk4.py        # 실험 1: Euler vs RK4 (TODO 2개)
+python3 python/exp2_friction_slope.py   # 실험 2: 경사면 블록 마찰 (TODO 1개)
+python3 python/exp3_inertia_gap.py      # 실험 3: 관성 오차 Sim-to-Real 갭 (TODO 1개)</pre>
+          </div>
+          <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 10px; padding: 4px; margin: 12px 0;">
+            <div style="display:flex; padding:9px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 200px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">exp1_euler_rk4.py</span><span style="font-size:12.5px; color:#5A5C66;">구현: <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">euler_integrate()</code> / <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">rk4_integrate()</code></span></div>
+            <div style="display:flex; padding:9px 14px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 200px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">exp2_friction_slope.py</span><span style="font-size:12.5px; color:#5A5C66;">구현: <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">block_on_slope()</code> — μ=1.0에서 정지</span></div>
+            <div style="display:flex; padding:9px 14px;"><span style="flex:0 0 200px; font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700; color:#17181C;">exp3_inertia_gap.py</span><span style="font-size:12.5px; color:#5A5C66;">구현: <code style="font-family:'JetBrains Mono',monospace; font-size:11.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">pendulum_with_inertia()</code></span></div>
+          </div>
+        </div>
+
+        <!-- TRACK B RUN -->
+        <div data-when="track=b" style="display:none;">
+          <h4 style="font-size: 16px; font-weight: 700; margin: 6px 0 8px;">환경 검증 & 전체 실행</h4>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — Track B</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #E4E6F0;">cd nd1_m13_template
+bash run.sh verify     # 환경 검증
+bash run.sh all        # 전체 분석 (bag 파일 준비 후)
+
+# 종합 그래프 (bag 없이 데모 모드 가능)
+python3 scripts/visualize.py   # → m13_summary.png</pre>
+          </div>
+
+          <h4 style="font-size: 16px; font-weight: 700; margin: 22px 0 8px;">실험 1 — 마찰계수 (TurtleBot4 필요)</h4>
+          <div style="display: flex; gap: 12px; background: #FEECEC; border: 1px solid #F9D2D2; border-left: 3px solid #DC2626; border-radius: 10px; padding: 14px 16px; margin: 0 0 10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><circle cx="12" cy="12" r="9" stroke="#DC2626" stroke-width="1.6"/><path d="M12 7v6M12 16h.01" stroke="#DC2626" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <div style="font-size: 14px; line-height: 1.6; color: #991B1B;"><code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">ign gazebo worlds/friction_test.sdf</code> 직접 실행 불가 (<code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">model://turtlebot4</code> 없음). <b>반드시 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#FAD8D8; padding:1px 5px; border-radius:4px;">ros2 launch</code>로 실행</b>해야 로봇이 토픽으로 스폰됩니다.</div>
+          </div>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — 터미널 1: Gazebo + TurtleBot4</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;">source /opt/ros/humble/setup.bash
+ros2 launch turtlebot4_ignition_bringup turtlebot4_ignition.launch.py \
+    world:=friction_test
+# 로봇 안정화까지 약 30초 대기</pre>
+          </div>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash — 터미널 2: bag 녹화 + 순간 발사</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;"># 1) worlds/friction_test.sdf의 &lt;mu&gt; 변경 → 터미널 1 재시작
+# 2) 로봇 안정화 후:
+cd nd1_m13_template
+ros2 bag record -o results/friction_mu0.5 /odom &
+BAG_PID=$!
+sleep 1
+
+# 순간 발사 (v0=2.0 m/s → 즉시 정지)
+ros2 topic pub -1 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 2.0}}"
+sleep 0.3
+ros2 topic pub -1 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0}}"
+
+# 3) 완전 정지 후 bag 중지 → 분석
+sleep 5 && kill $BAG_PID
+python3 scripts/exp1_friction.py</pre>
+          </div>
+          <div style="display: flex; gap: 12px; background: #FEF6E0; border: 1px solid #F5E2AE; border-left: 3px solid #D97706; border-radius: 10px; padding: 13px 15px; margin: 8px 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 3 2 20h20L12 3Z" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#D97706" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <div style="font-size: 13.5px; line-height: 1.55; color: #92600B;"><b>cmd_vel 지속 발행 금지</b> — PID가 마찰을 보상해 μ별 결과 차이가 사라집니다. 반드시 순간 발사 방식으로 진행하세요.</div>
+          </div>
+
+          <h4 style="font-size: 16px; font-weight: 700; margin: 22px 0 8px;">실험 2·3 — 타임스텝·노이즈 (TurtleBot4 불필요)</h4>
+          <div data-codeblock style="background: #1A1B26; border-radius: 12px; overflow: hidden; margin: 8px 0; border: 1px solid #2A2C3A;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #15161E; border-bottom: 1px solid #2A2C3A;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #7B7E96;">bash</span><button data-copy style="display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9DA0B8; padding: 2px 4px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span data-copy-label>복사</span></button></div>
+            <pre style="margin: 0; padding: 14px 16px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E4E6F0;"># 실험 2 — 단진자 (max_step_size 변경)
+ign gazebo worlds/pendulum_test.sdf
+# 별도 터미널: ros2 bag record -o results/pendulum_dt0.001 /joint_states
+
+# 실험 3 — 정적 로봇 IMU 노이즈 (stddev 변경)
+ign gazebo worlds/noise_test.sdf
+# 별도 터미널: ros2 bag record -o results/imu_sigma0.02 /imu/data</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section data-section="results" id="results" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7C3AED; margin-bottom: 6px;">결과물 & 핵심 수치</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 18px;">기대 결과 확인</h2>
+
+        <!-- TRACK A RESULTS -->
+        <div data-when="track=a">
+          <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 8px;">결과물 — results/ 폴더</h4>
+          <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 14px 18px; margin: 8px 0 18px;">
+            <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #5A5C66;">results/
+├── M13_exp1_euler_vs_rk4.png   ← 리포트 2장 (Euler vs RK4 MAE 비교)
+├── M13_exp2_friction.png       ← 리포트 3장 (경사면 블록 시뮬)
+└── M13_exp3_inertia_gap.png    ← 리포트 4장 (Sim-to-Real 갭)</pre>
+          </div>
+          <h4 style="font-size: 16px; font-weight: 700; margin: 18px 0 8px;">핵심 수치 — 구현 후 이 값이 나오면 정상</h4>
+          <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 4px; overflow:hidden;">
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1; background:#FAF8F3;"><span style="flex:1; font-size:12px; font-weight:700; color:#8A8C96;">지표</span><span style="flex:0 0 230px; font-size:12px; font-weight:700; color:#8A8C96;">기대값</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:1; font-size:13.5px; color:#17181C;">Euler MAE (h=0.1)</span><span style="flex:0 0 230px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#5A5C66;">~14.0 (RK4의 약 37,000배)</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:1; font-size:13.5px; color:#17181C;">RK4 MAE (h=0.1)</span><span style="flex:0 0 230px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#5A5C66;">~3.7e-4</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:1; font-size:13.5px; color:#17181C;">경사면 μ_crit (30°)</span><span style="flex:0 0 230px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#5A5C66;">tan(30°) ≈ 0.577</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:1; font-size:13.5px; color:#17181C;">I_ratio=0.5 주기</span><span style="flex:0 0 230px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#5A5C66;">기준 대비 ~29% 빠름</span></div>
+            <div style="display:flex; padding:11px 16px;"><span style="flex:1; font-size:13.5px; color:#17181C;">I_ratio=2.0 주기</span><span style="flex:0 0 230px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#5A5C66;">기준 대비 ~41% 느림</span></div>
+          </div>
+          <div style="display: flex; gap: 12px; background: #F5F0FF; border: 1px solid #E3D2FC; border-left: 3px solid #7C3AED; border-radius: 10px; padding: 13px 15px; margin: 12px 0 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="flex: none; margin-top: 1px;"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z" stroke="#6D28D9" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20h6M10 22h4" stroke="#6D28D9" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div style="font-size: 13.5px; line-height: 1.55; color: #5B21B6;">이론값 공식: μ=0.1 → x = v₀²/(2μg) = 2.039m (v₀=2.0 m/s). 측정값이 이 근처면 구현이 올바른 것입니다.</div>
+          </div>
+        </div>
+
+        <!-- TRACK B RESULTS -->
+        <div data-when="track=b" style="display:none;">
+          <h4 style="font-size: 16px; font-weight: 700; margin: 0 0 8px;">결과물 — results/ 폴더</h4>
+          <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 14px 18px; margin: 8px 0 18px;">
+            <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; color: #5A5C66;">results/
+├── friction_comparison.png  ← 리포트 2장
+├── timestep_comparison.png  ← 리포트 3장
+├── noise_analysis.png       ← 리포트 4장
+└── m13_summary.png          ← 리포트 5장 종합</pre>
+          </div>
+          <h4 style="font-size: 16px; font-weight: 700; margin: 18px 0 8px;">기대 수치 — 시뮬 측정값 vs 이론값</h4>
+          <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 4px; overflow:hidden;">
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1; background:#FAF8F3;"><span style="flex:0 0 130px; font-size:12px; font-weight:700; color:#8A8C96;">실험 조건</span><span style="flex:1; font-size:12px; font-weight:700; color:#8A8C96;">이론값 / 기준</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 130px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#17181C;">실험1 μ=0.1</span><span style="flex:1; font-size:13.5px; color:#5A5C66;">정지거리 2.039 m</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 130px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#17181C;">실험1 μ=0.5</span><span style="flex:1; font-size:13.5px; color:#5A5C66;">정지거리 0.408 m</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 130px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#17181C;">실험1 μ=1.0</span><span style="flex:1; font-size:13.5px; color:#5A5C66;">정지거리 0.204 m</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 130px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#17181C;">실험2 Δt=0.001s</span><span style="flex:1; font-size:13.5px; color:#5A5C66;">에너지 오차 &lt;5% (안정)</span></div>
+            <div style="display:flex; padding:11px 16px; border-bottom:1px solid #F0ECE1;"><span style="flex:0 0 130px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#17181C;">실험2 Δt=0.01s</span><span style="flex:1; font-size:13.5px; color:#5A5C66;">에너지 오차 &gt;60% (불안정)</span></div>
+            <div style="display:flex; padding:11px 16px;"><span style="flex:0 0 130px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#17181C;">실험3 σ=0.02</span><span style="flex:1; font-size:13.5px; color:#5A5C66;">측정 std ≈ 0.020 (30s+ 녹화 필요)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TROUBLESHOOT -->
+      <section data-section="troubleshoot" id="troubleshoot" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #7C3AED; margin-bottom: 6px;">트러블슈팅</div>
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px;">자주 발생하는 오류</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 18px;">실행·구현·Gazebo 오류와 해결법. 증상·키워드로 검색하세요.</p>
+
+        <div style="position: relative; margin-bottom: 18px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="7" stroke="#ABA99E" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="#ABA99E" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input data-ts-input type="text" placeholder="오류 메시지나 키워드 검색 (예: sdf_utils, rclpy, turtlebot4, 한글)" style="width: 100%; box-sizing: border-box; padding: 13px 16px 13px 42px; border: 1px solid #E7E4DB; border-radius: 12px; font-family: Pretendard, sans-serif; font-size: 14.5px; background: #fff; color: #17181C; outline: none;" style-focus="border-color: #7C3AED; box-shadow: 0 0 0 3px rgba(124,58,237,0.12);">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">ModuleNotFoundError: sdf_utils</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 루트 아닌 위치에서 실행. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">cd nd1_m13_template</code> 후 재실행</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">ModuleNotFoundError: rclpy (Track B)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> venv 활성화 상태. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">deactivate</code> 후 시스템 Python으로 재실행</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">exp1: None 반환</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> euler/rk4 함수 미구현(TODO). <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">pass</code>를 함수 본체로 구현</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #DC2626;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">Unable to find uri[model://turtlebot4]</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> TurtleBot4 model.sdf 없음. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">ros2 launch ... world:=friction_test</code> 사용 (URDF→토픽 스폰)</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">Gazebo 검은 화면 (Track B)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> GPU 렌더링 미지원. <b style="color:#15803D;">해결</b> <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">export LIBGL_ALWAYS_SOFTWARE=1</code></div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">bag 없음 경고 (Track B)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> Gazebo 실험 미완료. <b style="color:#15803D;">해결</b> Track A로 먼저 평가 제출 후, 데모 모드 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">python3 scripts/visualize.py</code></div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">std가 σ와 다름 (Track B 실험3)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 샘플 부족. <b style="color:#15803D;">해결</b> 30초 이상 녹화 (3000개+ 샘플 필요)</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">μ별 거리 차이 없음 (Track B)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> cmd_vel 지속 발행 → PID가 마찰 보상. <b style="color:#15803D;">해결</b> 순간 발사 방식으로 변경</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">matplotlib 한글 깨짐</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> 한글 폰트 없음. <b style="color:#15803D;">해결</b> 영문 모드 <code style="font-family:'JetBrains Mono',monospace; font-size:12.5px; background:#F4F2EC; padding:1px 5px; border-radius:4px;">font.family = "DejaVu Sans"</code> (또는 M7의 한글 폰트 설정)</div>
+          </div>
+          <div data-ts-row style="background: #fff; border: 1px solid #E7E4DB; border-radius: 12px; padding: 16px 18px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 7px;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D97706;"></span><code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #17181C;">ros2 bag record 즉시 Stopped (Track B)</code></div>
+            <div style="font-size: 14px; line-height: 1.6; color: #5A5C66;"><b style="color:#92600B;">원인</b> Gazebo 미실행 상태(토픽 없음). <b style="color:#15803D;">해결</b> Gazebo + 로봇 먼저 실행 후 녹화 시작</div>
+          </div>
+          <div data-ts-empty style="display: none; text-align: center; padding: 30px; color: #ABA99E; font-size: 14px;">검색 결과가 없습니다. 다른 키워드로 시도하세요.</div>
+        </div>
+      </section>
+
+      <!-- CHECKLIST -->
+      <section data-section="checklist" id="checklist" style="scroll-margin-top: 130px; padding-top: 56px;">
+        <h2 style="font-size: 30px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px;">완료 체크리스트</h2>
+        <p style="font-size: 15.5px; line-height: 1.7; color: #5A5C66; margin: 0 0 20px;">항목을 누르면 체크되고 진행도가 이 브라우저에 저장됩니다. <b>Track A 7항목으로 평가 제출 가능</b>, Track B 4항목은 심화·선택입니다.</p>
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #7C3AED; margin: 0 0 8px;">🅐 TRACK A — 평가 제출 (필수)</div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px;">
+          <div data-check="m13-c1" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">Python 3.10 + numpy/scipy/matplotlib 설치 (venv 권장)</span></div>
+          <div data-check="m13-c2" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">cd nd1_m13_template</code> 루트에서 실행 확인</span></div>
+          <div data-check="m13-c3" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">실험1 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">euler_integrate / rk4_integrate</code> 구현 → Euler MAE~14.0 / RK4~3.7e-4</span></div>
+          <div data-check="m13-c4" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">실험2 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">block_on_slope</code> → μ_crit = tan(30°) ≈ 0.577 확인</span></div>
+          <div data-check="m13-c5" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">실험3 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">pendulum_with_inertia</code> → I_ratio별 주기 차 확인</span></div>
+          <div data-check="m13-c6" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">bash run.sh python</code> 전체 실행 성공</span></div>
+          <div data-check="m13-c7" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">results/ PNG 3장 생성 (exp1·exp2·exp3)</span></div>
+        </div>
+
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #7C3AED; margin: 0 0 8px;">🅑 TRACK B — Gazebo 심화 (선택)</div>
+        <div style="background: #fff; border: 1px solid #E7E4DB; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px;">
+          <div data-check="m13-c8" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">ROS2 Humble + Gazebo + ros-gz-sim/bridge 설치 (M8 환경)</span></div>
+          <div data-check="m13-c9" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">IGN_GAZEBO_RESOURCE_PATH</code> ~/.bashrc 등록 + <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">bash run.sh verify</code></span></div>
+          <div data-check="m13-c10" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;">실험1 <code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">ros2 launch</code> TurtleBot4 스폰 + bag 녹화(순간 발사)</span></div>
+          <div data-check="m13-c11" style="display: flex; align-items: flex-start; gap: 13px; padding: 13px 14px; border-radius: 11px;"><span data-check-box style="flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #CBD0DA; display: flex; align-items: center; justify-content: center; margin-top: 1px;"><svg data-check-mark width="13" height="13" viewBox="0 0 24 24" fill="none" style="opacity: 0;"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-size: 15px; line-height: 1.5; color: #17181C;"><code style="font-family:'JetBrains Mono',monospace; font-size:13px; background:#ECEAE1; padding:1px 6px; border-radius:4px;">scripts/visualize.py</code> → m13_summary.png 생성</span></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px;">
+          <a href="index.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #17181C; color: #fff; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">개요로 돌아가기</a>
+          <a href="M8.dc.html" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #E7E4DB; color: #17181C; font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 11px;">← M8 가이드</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+
+  async componentDidMount() {
+    try {
+      const g = await import("./guide.js");
+      g.wireGuidePage(this.rootRef.current, "m13", "#7C3AED");
+    } catch (e) {
+      console.error("guide wiring failed", e);
+    }
+  }
+
+  renderVals() {
+    return { rootRef: this.rootRef };
+  }
+}
+</script>
+</body>
+</html>
